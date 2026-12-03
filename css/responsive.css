@@ -412,7 +412,8 @@ a.chip:hover { border-color: var(--c-blue); color: var(--c-blue); }
   display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px 16px;
   color: var(--c-light-ink); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-align: center;
 }
-.case-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.case-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.case-logo--img { background: #fff; border: 0; padding: 4px 12px; }
 
 /* Cartes-étapes cliquables (Révéler, Transmettre) */
 .card--step { text-decoration: none; gap: 8px; padding: 24px 20px 20px; transition: transform .2s, background .2s, box-shadow .2s; }
