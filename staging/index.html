@@ -1,65 +1,84 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home page V1</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#FFFFFF;font-family:'Work Sans',system-ui,sans-serif;color:#0A1424}
-*{box-sizing:border-box}
-a{color:#0B6E9B}a:hover{color:#0A1424}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,div[tabindex]:focus-visible{outline:3px solid #866400;outline-offset:3px}
-details>summary{list-style:none;cursor:pointer}
-details>summary::-webkit-details-marker{display:none}
-details[open] .faq-plus{transform:rotate(45deg)}
-.faq-plus{transition:transform .2s}
-.btn-primary:hover{background:#0A1424!important;color:#FFFFFF!important}
-.btn-ghost:hover{border-color:#0B6E9B!important;color:#0B6E9B!important}
-.cas-scroller::-webkit-scrollbar{display:none}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fukurō Semantics | Donnez du sens à vos données et à vos IA</title>
+  <meta name="description" content="Vos données parlent enfin le même langage. Ontologies, graphes de connaissances et IA neuro-symbolique pour une IA fiable et vérifiable. Depuis 2014.">
+  <link rel="canonical" href="https://fukuro-semantics.com/">
+  <link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/">
+  <link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="application-name" content="Fukurō Semantics">
+  <meta name="apple-mobile-web-app-title" content="Fukurō">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fukurō Semantics">
+  <meta property="og:title" content="Fukurō Semantics | Donnez du sens à vos données et à vos IA">
+  <meta property="og:description" content="Vos données parlent enfin le même langage. Ontologies, graphes de connaissances et IA neuro-symbolique pour une IA fiable et vérifiable. Depuis 2014.">
+  <meta property="og:url" content="https://fukuro-semantics.com/">
+  <meta property="og:image" content="https://fukuro-semantics.com/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fukurō Semantics : where data gains meaning, AI gains power.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fukurō Semantics | Donnez du sens à vos données et à vos IA">
+  <meta name="twitter:description" content="Vos données parlent enfin le même langage. Ontologies, graphes de connaissances et IA neuro-symbolique pour une IA fiable et vérifiable. Depuis 2014.">
+  <meta name="twitter:image" content="https://fukuro-semantics.com/img/og-image.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fukuro-semantics.com/#organization","name":"Fukurō Semantics","legalName":"e-Science Data Factory","alternateName":["Fukurō","e-Science Data Factory"],"url":"https://fukuro-semantics.com/","logo":"https://fukuro-semantics.com/img/icons/icon-512.png","image":"https://fukuro-semantics.com/img/og-image.png","email":"contact@fukuro-semantics.com","foundingDate":"2014","address":{"@type":"PostalAddress","streetAddress":"5 rue du Plan du Palais","postalCode":"34000","addressLocality":"Montpellier","addressCountry":"FR"},"sameAs":["https://www.linkedin.com/company/e-science-data-factory/"],"description":"Experts en ontologies, architectures sémantiques et IA neuro-symbolique, issus de la recherche européenne."},{"@type":"WebSite","@id":"https://fukuro-semantics.com/#website","url":"https://fukuro-semantics.com/","name":"Fukurō Semantics","alternateName":["Fukurō","Fukuro Semantics","e-Science Data Factory"],"description":"Fukurō Semantics donne du sens aux données des entreprises : ontologies, graphes de connaissances et IA neuro-symbolique, pour des équipes et des IA qui se comprennent.","inLanguage":["fr-FR","en"],"publisher":{"@id":"https://fukuro-semantics.com/#organization"}},{"@type":"WebPage","@id":"https://fukuro-semantics.com/","url":"https://fukuro-semantics.com/","name":"Fukurō Semantics | Donnez du sens à vos données et à vos IA","description":"Vos données parlent enfin le même langage. Ontologies, graphes de connaissances et IA neuro-symbolique pour une IA fiable et vérifiable. Depuis 2014.","inLanguage":"fr-FR","isPartOf":{"@id":"https://fukuro-semantics.com/#website"},"about":{"@id":"https://fukuro-semantics.com/#organization"}}]}</script>
+  <meta name="theme-color" content="#0A1424">
+  <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/responsive.js" defer></script>
 </head>
-<body>
-
-<div style="width:100%;background:#FFFFFF;color:#0A1424;font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.55">
-
-<!-- HEADER -->
-<header style="position:sticky;top:0;z-index:10;background:#FFFFFF;border-bottom:1px solid #E2E6ED">
-<div style="max-width:1240px;margin:0 auto;padding:18px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px">
-<a href="home.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#0A1424">
-<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><line x1="8" y1="9" x2="19" y2="17" stroke="#0B6E9B" stroke-width="2"></line><line x1="19" y1="17" x2="27" y2="26" stroke="#0B6E9B" stroke-width="2"></line><line x1="19" y1="17" x2="28" y2="7" stroke="#0B6E9B" stroke-width="2"></line><circle cx="8" cy="9" r="4" fill="#0B6E9B"></circle><circle cx="28" cy="7" r="3" fill="#0B6E9B"></circle><circle cx="19" cy="17" r="5" fill="#F45D22"></circle><circle cx="27" cy="26" r="3.5" fill="#0B6E9B"></circle></svg>
-<span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;letter-spacing:.06em;text-transform:uppercase">[Marque]</span>
+<body class="page-home">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div class="page">
+<div class="announce" role="note"><p class="wrap">e-Science Data Factory devient <em>Fukurō Semantics</em></p></div>
+<header class="site-header" data-header>
+  <div class="wrap site-header__in">
+    <a class="logo" href="index.html" aria-label="Fukurō Semantics, retour à l'accueil">
+  <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><line x1="22" y1="30" x2="70" y2="76" stroke="#22B9F4" stroke-width="7" stroke-linecap="round"/><line x1="78" y1="20" x2="70" y2="76" stroke="#22B9F4" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/><circle cx="22" cy="30" r="15" fill="#0A1424" stroke="#22B9F4" stroke-width="8"/><circle cx="70" cy="76" r="18" fill="#0A1424" stroke="#22B9F4" stroke-width="9"/><circle cx="78" cy="20" r="14" fill="#F45D22"/></svg>
+  <span class="logo__type"><span class="logo__word">FUKUR<span class="logo__o">Ō</span></span><svg class="logo__sub" viewBox="0 0 109.1 11.1" aria-hidden="true"><text x="0" y="10.1" textLength="109.1" lengthAdjust="spacing" font-family="Barlow Condensed" font-weight="400" font-size="14.5" fill="#A9B8CE">SEMANTICS</text></svg></span>
 </a>
-<nav aria-label="Navigation principale" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px">
-<a href="reveler.html" style="color:#0A1424;text-decoration:none;font-weight:500;font-size:16px">Révéler</a>
-<a href="#reveler" style="color:#0A1424;text-decoration:none;font-weight:500;font-size:16px">Innover</a>
-<a href="#reveler" style="color:#0A1424;text-decoration:none;font-weight:500;font-size:16px">Faire grandir</a>
-<a href="#solution" style="color:#0A1424;text-decoration:none;font-weight:500;font-size:16px">Comprendre</a>
-<a href="#insights" style="color:#0A1424;text-decoration:none;font-weight:500;font-size:16px">Insights</a>
-<a class="btn-primary" href="#contact" style="background:#F45D22;color:#0A1424;text-decoration:none;font-weight:600;font-size:16px;padding:12px 22px;border-radius:4px;min-height:44px;display:inline-flex;align-items:center">Discuter de votre projet</a>
-</nav>
-</div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger data-label-open="Ouvrir le menu" data-label-close="Fermer le menu">
+      <span class="sr-only" data-burger-label>Ouvrir le menu</span><span class="burger__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Navigation principale">
+      <ul class="nav__list"><li><a class="nav__link" href="reveler/index.html">Révéler</a></li><li><a class="nav__link" href="innover/index.html">Innover</a></li><li><a class="nav__link" href="transmettre/index.html">Transmettre</a></li><li><a class="nav__link" href="comprendre/index.html">Comprendre</a></li><li><a class="nav__link" href="a-propos/index.html">À propos</a></li></ul>
+      <div class="lang-pills" role="group" aria-label="Langue du site">
+        <a class="lang-opt" href="#" lang="fr" hreflang="fr" aria-current="true"><svg class="flag" width="20" height="14" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>Français</a><a class="lang-opt" href="en/index.html" lang="en" hreflang="en"><svg class="flag" width="20" height="14" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>English</a>
+      </div>
+      <details class="lang-dd" data-lang-dd>
+        <summary aria-label="Langue du site : Français"><svg class="flag" width="20" height="14" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>FR<svg class="lang-dd__chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4C622" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="lang-dd__menu"><li><a class="lang-opt" href="#" lang="fr" hreflang="fr" aria-current="true"><svg class="flag" width="20" height="14" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>Français</a></li><li><a class="lang-opt" href="en/index.html" lang="en" hreflang="en"><svg class="flag" width="20" height="14" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>English</a></li></ul>
+      </details>
+      <a class="btn btn--primary btn--sm nav__cta" href="#contact">Discuter de votre projet</a>
+    </nav>
+  </div>
 </header>
+<main id="main">
 
-<main>
-
-<!-- 1. HERO -->
-<section style="position:relative;overflow:hidden">
-<div style="max-width:1240px;margin:0 auto;padding:88px 40px 96px;display:flex;flex-wrap:wrap;align-items:center;gap:56px;position:relative">
-<div style="flex:1 1 560px;min-width:0;position:relative">
-<p style="margin:0 0 28px;font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#0B6E9B;display:flex;align-items:center;gap:16px"><span style="display:inline-block;width:56px;height:6px;background:rgb(244,93,34)"></span>Experts et innovateurs en ontologies, architectures sémantiques et IA neurosymbolique</p>
-<h1 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:92px;line-height:.94;text-transform:uppercase;letter-spacing:.005em">Révélez le <span style="color:#0B6E9B">sens</span> de vos données pour vos <span style="color:#B8400F">équipes</span> et vos outils <span style="color:#B8400F">IA</span></h1>
-<p style="margin:32px 0 0;max-width:34em;font-size:20px;line-height:1.55;color:#2B3A55">Nous donnons à vos données un langage commun, pour que vos équipes les retrouvent, les croisent et que votre IA les comprenne vraiment.</p>
-<div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:16px">
-<a class="btn-primary" href="#contact" style="background:#F45D22;color:#0A1424;text-decoration:none;font-weight:600;font-size:17px;padding:16px 30px;border-radius:4px;min-height:52px;display:inline-flex;align-items:center">Discuter de votre projet</a>
-<a class="btn-ghost" href="#solution" style="border:2px solid #828FA6;color:#0A1424;text-decoration:none;font-weight:600;font-size:17px;padding:14px 28px;border-radius:4px;min-height:52px;display:inline-flex;align-items:center">Comprendre l'approche</a>
-</div>
-<p style="margin:56px 0 0;font-family:'Instrument Serif',serif;font-style:italic;font-size:30px;line-height:1.2;color:#0A1424">Where data gains <span style="color:#866400">meaning</span>, AI gains <span style="color:#B8400F">power</span>.</p>
-</div>
-<div style="flex:1 1 420px;min-width:0;display:flex;justify-content:center">
-<svg viewBox="0 0 520 480" role="img" aria-label="Graphe de connaissances reliant un fournisseur, un lot, un produit et un client" style="width:100%;max-width:520px;height:auto">
-<g stroke="#9AA8BE" stroke-width="1.5" fill="none">
+<section class="hero hero--home">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="eyebrow eyebrow--blue eyebrow--bar">Experts et innovateurs en ontologies, architectures sémantiques et IA neuro-symbolique</p>
+      <h1 class="h1">Révélez le <span class="c-blue">sens</span> de vos données pour vos <span class="c-orange">équipes</span> et vos&nbsp;<span class="c-orange">IA</span></h1>
+      <p class="lead hero__lead">Nous donnons à vos données un langage commun propre à votre organisation, pour que vos équipes et votre IA les retrouvent et les croisent plus facilement.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#contact">Discuter de votre projet</a><a class="btn btn--ghost" href="#solution">Comprendre l'approche</a></div>
+      <p class="hero__sign">Where data gains <span class="c-yellow">meaning</span>, AI gains <span class="c-orange">power</span>.</p>
+    </div>
+    <div class="hero__art"><svg class="kg" viewBox="0 0 520 480" role="img" aria-label="Graphe de connaissances reliant un fournisseur, un lot, un produit et un client">
+<g stroke="#2E4468" stroke-width="1.5" fill="none">
 <line x1="210" y1="400" x2="170" y2="230"></line>
 <line x1="440" y1="390" x2="340" y2="250"></line>
 <line x1="60" y1="330" x2="170" y2="230"></line>
@@ -67,317 +86,326 @@ details[open] .faq-plus{transform:rotate(45deg)}
 <line x1="480" y1="250" x2="340" y2="250" stroke-dasharray="4 5"></line>
 </g>
 <g stroke="#F45D22" stroke-width="3" fill="none" stroke-linecap="round">
-<line x1="90" y1="90" x2="170" y2="230"></line>
-<line x1="170" y1="230" x2="340" y2="250"></line>
-<line x1="340" y1="250" x2="440" y2="100"></line>
+<line class="kg-flow" x1="90" y1="90" x2="170" y2="230"></line>
+<line class="kg-flow" x1="170" y1="230" x2="340" y2="250"></line>
+<line class="kg-flow" x1="340" y1="250" x2="440" y2="100"></line>
 </g>
-<circle cx="60" cy="330" r="6" fill="#9AA8BE"></circle>
-<circle cx="380" cy="40" r="6" fill="#9AA8BE"></circle>
-<circle cx="480" cy="250" r="6" fill="#9AA8BE"></circle>
-<circle cx="210" cy="400" r="12" fill="#FFFFFF" stroke="#0B6E9B" stroke-width="2"></circle>
-<circle cx="440" cy="390" r="12" fill="#FFFFFF" stroke="#0B6E9B" stroke-width="2"></circle>
-<circle cx="90" cy="90" r="15" fill="#0B6E9B"></circle>
-<circle cx="170" cy="230" r="15" fill="#0B6E9B"></circle>
-<circle cx="340" cy="250" r="20" fill="#F45D22"></circle>
-<circle cx="440" cy="100" r="15" fill="#0B6E9B"></circle>
-<g font-family="'Work Sans',sans-serif" font-size="12" fill="#5A6B88">
+<circle class="kg-tw" cx="60" cy="330" r="6" fill="#2E4468"></circle>
+<circle class="kg-tw2" cx="380" cy="40" r="6" fill="#2E4468"></circle>
+<circle class="kg-tw" cx="480" cy="250" r="7" fill="#F4C622"></circle>
+<circle cx="210" cy="400" r="12" fill="#101E36" stroke="#22B9F4" stroke-width="2"></circle>
+<circle cx="440" cy="390" r="12" fill="#101E36" stroke="#22B9F4" stroke-width="2"></circle>
+<circle cx="90" cy="90" r="15" fill="#22B9F4"></circle>
+<circle class="kg-halo" cx="170" cy="230" r="24" fill="none" stroke="#F4C622" stroke-width="2" opacity=".55"></circle><circle cx="170" cy="230" r="15" fill="#F4C622"></circle>
+<circle class="kg-ring" cx="340" cy="250" r="36" fill="none" stroke="#F4C622" stroke-width="2.5" stroke-dasharray="3 6"></circle><circle class="kg-core" cx="340" cy="250" r="20" fill="#F45D22"></circle><circle cx="340" cy="250" r="7" fill="#F4C622"></circle>
+<circle cx="440" cy="100" r="15" fill="#22B9F4"></circle>
+<circle r="6" fill="#F4C622" stroke="#0A1424" stroke-width="2" aria-hidden="true"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M90 90 L170 230 L340 250 L440 100" calcMode="linear"></animateMotion></circle>
+<circle r="6" fill="#F4C622" stroke="#0A1424" stroke-width="2" aria-hidden="true"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M90 90 L170 230 L340 250 L440 100" calcMode="linear"></animateMotion></circle>
+<circle r="6" fill="#F4C622" stroke="#0A1424" stroke-width="2" aria-hidden="true"><animateMotion dur="5s" begin="-1.25s" repeatCount="indefinite" path="M440 100 L340 250 L170 230 L90 90" calcMode="linear"></animateMotion></circle>
+<circle r="6" fill="#F4C622" stroke="#0A1424" stroke-width="2" aria-hidden="true"><animateMotion dur="5s" begin="-3.75s" repeatCount="indefinite" path="M440 100 L340 250 L170 230 L90 90" calcMode="linear"></animateMotion></circle>
+<circle r="6" fill="#F4C622" stroke="#0A1424" stroke-width="2" aria-hidden="true"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M210 400 L170 230" calcMode="linear"></animateMotion></circle>
+<circle r="6" fill="#F4C622" stroke="#0A1424" stroke-width="2" aria-hidden="true"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M170 230 L210 400" calcMode="linear"></animateMotion></circle>
+<circle r="6" fill="#F4C622" stroke="#0A1424" stroke-width="2" aria-hidden="true"><animateMotion dur="2.4s" begin="-0.6s" repeatCount="indefinite" path="M440 390 L340 250" calcMode="linear"></animateMotion></circle>
+<circle r="6" fill="#F4C622" stroke="#0A1424" stroke-width="2" aria-hidden="true"><animateMotion dur="2.4s" begin="-1.8s" repeatCount="indefinite" path="M340 250 L440 390" calcMode="linear"></animateMotion></circle>
+<g font-family="'Work Sans',sans-serif" font-size="12" fill="#A9B8CE">
 <text x="136" y="152">fournit</text>
-<text x="255" y="232" text-anchor="middle">intégré dans</text>
+<text x="255" y="232" text-anchor="middle" fill="#F4C622">intégré dans</text>
 <text x="402" y="182">livré à</text>
 <text x="188" y="322">constitue</text>
 <text x="398" y="326">contient</text>
 </g>
-<g font-family="'Work Sans',sans-serif" font-size="15" font-weight="600" fill="#0A1424">
+<g font-family="'Work Sans',sans-serif" font-size="15" font-weight="600" fill="#F5F2EB">
 <text x="90" y="62" text-anchor="middle">Fournisseur</text>
 <text x="146" y="236" text-anchor="end">Lot</text>
-<text x="340" y="214" text-anchor="middle">Produit</text>
+<text x="340" y="204" text-anchor="middle" fill="#F4C622">Produit</text>
 <text x="440" y="72" text-anchor="middle">Client</text>
 <text x="210" y="436" text-anchor="middle">Composant</text>
 <text x="440" y="426" text-anchor="middle">Commande</text>
 </g>
-</svg>
-</div>
-</div>
+</svg></div>
+  </div>
 </section>
 
-<!-- 2. PAIN POINTS -->
-<section style="background:#F5F6F8;border-top:1px solid #E2E6ED;border-bottom:1px solid #E2E6ED">
-<div style="max-width:1240px;margin:0 auto;padding:104px 40px">
-<p style="margin:0 0 20px;font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#866400">Le nœud du problème</p>
-<h2 style="margin:0;max-width:14em;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:64px;line-height:.98;text-transform:uppercase">Votre IA ne peut pas exploiter ce qu'elle ne comprend pas</h2>
-<div style="margin-top:64px;display:flex;flex-wrap:wrap;gap:48px 40px">
-<article style="flex:1 1 300px;min-width:0;border-top:3px solid #F45D22;padding-top:24px">
-<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:72px;line-height:1;color:#B8400F">01</p>
-<h3 style="margin:12px 0 12px;font-size:24px;line-height:1.25;font-weight:600">Des données impossibles à relier</h3>
-<p style="margin:0;color:#2B3A55">Dispersées, hétérogènes, peu documentées : disponibles ne veut pas dire réutilisables.</p>
-</article>
-<article style="flex:1 1 300px;min-width:0;border-top:3px solid #0B6E9B;padding-top:24px;position:relative">
-<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:72px;line-height:1;color:#0B6E9B">02</p>
-<h3 style="margin:12px 0 12px;font-size:24px;line-height:1.25;font-weight:600">Une IA qui répond à côté</h3>
-<p style="margin:0;color:#2B3A55">Un LLM ou un agent sans contexte métier produit des résultats peu pertinents, même connecté à vos bases de données.</p>
-</article>
-<article style="flex:1 1 300px;min-width:0;border-top:3px solid #866400;padding-top:24px">
-<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:72px;line-height:1;color:#866400">03</p>
-<h3 style="margin:12px 0 12px;font-size:24px;line-height:1.25;font-weight:600">Une gouvernance pensée avant l'IA</h3>
-<p style="margin:0;color:#2B3A55">Elle ne suffit plus quand les systèmes doivent interpréter et relier des concepts.</p>
-</article>
-</div>
-<p style="margin:88px 0 0;max-width:20em;font-family:'Instrument Serif',serif;font-style:italic;font-size:56px;line-height:1.08">Le problème n'est pas votre volume de données, c'est leur <span style="color:#866400">sens</span>.</p>
-</div>
+<!-- Le nœud du problème : points empilés en mobile (pas de carrousel) -->
+<section class="section section--alt">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--yellow">Le nœud du problème</p>
+    <h2 class="h2 h2--narrow">Votre IA ne peut pas exploiter ce qu'elle ne «&nbsp;comprend » pas</h2>
+    <div class="points">
+      <article class="point is-orange">
+        <p class="point__num">01</p>
+        <h3 class="h3-text">Des données impossibles à relier</h3>
+        <p class="muted">Dispersées, hétérogènes, peu documentées : disponibles ne veut pas dire réutilisables.</p>
+      </article><article class="point is-blue">
+        <p class="point__num">02</p>
+        <h3 class="h3-text">Une IA qui répond à côté</h3>
+        <p class="muted">Un LLM ou un agent sans contexte métier produit des résultats peu pertinents, même connecté à vos bases de données.</p>
+      </article><article class="point is-yellow">
+        <p class="point__num">03</p>
+        <h3 class="h3-text">Une gouvernance pensée avant l'IA</h3>
+        <p class="muted">Elle ne suffit plus quand les systèmes doivent interpréter et relier des concepts.</p>
+      </article>
+    </div>
+    <p class="quote quote--lg quote--block">Le problème n'est pas votre volume de données, c'est leur <span class="c-yellow">sens</span>.</p>
+  </div>
 </section>
 
-<!-- 3. LA SOLUTION -->
-<section id="solution">
-<div style="max-width:1240px;margin:0 auto;padding:104px 40px">
-<p style="margin:0 0 20px;font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#0B6E9B">La solution</p>
-<h2 style="margin:0;max-width:13em;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:64px;line-height:.98;text-transform:uppercase">Posez la même question à trois niveaux d'IA</h2>
-<div style="margin-top:40px;background:#F0F2F6;border-left:6px solid #866400;padding:24px 32px;max-width:860px">
-<p style="margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#5A6B88">EXEMPLE DE QUESTION</p>
-<p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:32px;line-height:1.25">« Quels lots de composants du fournisseur X sont intégrés dans les produits livrés au client Y ? »</p>
+<!-- La solution : 3 niveaux d'IA -->
+<section class="section" id="solution">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--blue">La solution</p>
+    <h2 class="h2 h2--narrow">Posez la même question à trois niveaux d'IA</h2>
+    <div class="callout">
+      <p class="callout__label">Exemple de question · <span class="c-yellow">Stock + ERP + CRM</span></p>
+      <p class="callout__quote">« Quels clients dont la facture est acquittée ont reçu des produits défectueux fabriqués avec un lot du fournisseur X, et quelle personne en interne doit les prévenir ? »</p>
+    </div>
+    <div class="carousel carousel--3 carousel--gap-lg" role="region" aria-roledescription="carrousel" aria-label="Posez la même question à trois niveaux d'IA" tabindex="0" data-carousel>
+<article class="card card--level">
+      <svg class="card__art" viewBox="0 0 300 130" role="img" aria-label="Un point central orange (le modèle d'IA) entouré de points bleus (les bases de données), sans aucun lien"><g fill="#22B9F4"><circle cx="38" cy="34" r="8"></circle><circle cx="102" cy="16" r="7"></circle><circle cx="228" cy="30" r="9"></circle><circle cx="268" cy="84" r="7"></circle><circle cx="196" cy="114" r="8"></circle><circle cx="86" cy="106" r="9"></circle><circle cx="26" cy="90" r="6"></circle><circle cx="104" cy="60" r="6"></circle><circle cx="212" cy="74" r="7"></circle><circle cx="150" cy="104" r="6"></circle><circle cx="176" cy="20" r="6"></circle></g><circle cx="150" cy="65" r="13" fill="#F45D22"></circle></svg>
+      <p class="card__label is-muted">Niveau 1 · LLM</p>
+      <h3 class="h3">L'IA seule</h3>
+      <p class="muted">Elle ne connaît pas vos données et répond avec conviction, malgré les incertitudes.</p>
+      <p class="card__foot">Une réponse plausible, mais invérifiable.</p>
+    </article><article class="card card--level">
+      <svg class="card__art" viewBox="0 0 300 130" role="img" aria-label="Même schéma, chaque base de données bleue est reliée au point central orange"><g stroke="#F45D22" stroke-width="1.8" stroke-linecap="round"><line x1="38" y1="34" x2="150" y2="65"></line><line x1="102" y1="16" x2="150" y2="65"></line><line x1="228" y1="30" x2="150" y2="65"></line><line x1="268" y1="84" x2="150" y2="65"></line><line x1="196" y1="114" x2="150" y2="65"></line><line x1="86" y1="106" x2="150" y2="65"></line><line x1="26" y1="90" x2="150" y2="65"></line><line x1="104" y1="60" x2="150" y2="65"></line><line x1="212" y1="74" x2="150" y2="65"></line><line x1="150" y1="104" x2="150" y2="65"></line><line x1="176" y1="20" x2="150" y2="65"></line></g><g fill="#22B9F4"><circle cx="38" cy="34" r="8"></circle><circle cx="102" cy="16" r="7"></circle><circle cx="228" cy="30" r="9"></circle><circle cx="268" cy="84" r="7"></circle><circle cx="196" cy="114" r="8"></circle><circle cx="86" cy="106" r="9"></circle><circle cx="26" cy="90" r="6"></circle><circle cx="104" cy="60" r="6"></circle><circle cx="212" cy="74" r="7"></circle><circle cx="150" cy="104" r="6"></circle><circle cx="176" cy="20" r="6"></circle></g><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite" path="M38 34 L150 65" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="2.2s" begin="-0.6s" repeatCount="indefinite" path="M228 30 L150 65" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="2.2s" begin="-1.2s" repeatCount="indefinite" path="M196 114 L150 65" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="2.2s" begin="-1.7s" repeatCount="indefinite" path="M26 90 L150 65" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="2.2s" begin="-0.3s" repeatCount="indefinite" path="M212 74 L150 65" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="2.2s" begin="-0.9s" repeatCount="indefinite" path="M150 65 L102 16" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="2.2s" begin="-1.5s" repeatCount="indefinite" path="M150 65 L268 84" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="2.2s" begin="-0.2s" repeatCount="indefinite" path="M150 65 L86 106" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite" path="M150 65 L176 20" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="2.2s" begin="-1.9s" repeatCount="indefinite" path="M150 65 L104 60" calcMode="paced"></animateMotion></circle><circle cx="150" cy="65" r="13" fill="#F45D22"></circle></svg>
+      <p class="card__label is-blue">Niveau 2 · RAG</p>
+      <h3 class="h3">L'IA + vos documents</h3>
+      <p class="muted">Elle retrouve des passages pertinents, mais ne sait pas que « lot », « référence » et « numéro de série » désignent des éléments liés dans trois systèmes.</p>
+      <p class="card__foot">Une réponse partielle.</p>
+    </article><article class="card card--level card--feature">
+      <svg class="card__art" viewBox="0 0 300 130" role="img" aria-label="Même schéma : les bases de données bleues sont reliées entre elles, voisines à voisines, et au point central orange"><g stroke="#22B9F4" stroke-width="2" stroke-linecap="round"><line x1="38" y1="34" x2="102" y2="16"></line><line x1="102" y1="16" x2="176" y2="20"></line><line x1="176" y1="20" x2="228" y2="30"></line><line x1="228" y1="30" x2="268" y2="84"></line><line x1="268" y1="84" x2="196" y2="114"></line><line x1="86" y1="106" x2="26" y2="90"></line><line x1="26" y1="90" x2="38" y2="34"></line><line x1="104" y1="60" x2="38" y2="34"></line><line x1="104" y1="60" x2="26" y2="90"></line><line x1="104" y1="60" x2="102" y2="16"></line><line x1="104" y1="60" x2="86" y2="106"></line><line x1="212" y1="74" x2="228" y2="30"></line><line x1="212" y1="74" x2="268" y2="84"></line><line x1="212" y1="74" x2="196" y2="114"></line><line x1="176" y1="20" x2="212" y2="74"></line><line x1="150" y1="104" x2="196" y2="114"></line><line x1="150" y1="104" x2="212" y2="74"></line><line x1="86" y1="106" x2="150" y2="104"></line></g><g stroke="#F45D22" stroke-width="1.8" stroke-linecap="round"><line x1="38" y1="34" x2="150" y2="65"></line><line x1="102" y1="16" x2="150" y2="65"></line><line x1="228" y1="30" x2="150" y2="65"></line><line x1="268" y1="84" x2="150" y2="65"></line><line x1="196" y1="114" x2="150" y2="65"></line><line x1="86" y1="106" x2="150" y2="65"></line><line x1="26" y1="90" x2="150" y2="65"></line><line x1="104" y1="60" x2="150" y2="65"></line><line x1="212" y1="74" x2="150" y2="65"></line><line x1="150" y1="104" x2="150" y2="65"></line><line x1="176" y1="20" x2="150" y2="65"></line></g><g fill="#22B9F4"><circle cx="38" cy="34" r="8"></circle><circle cx="102" cy="16" r="7"></circle><circle cx="228" cy="30" r="9"></circle><circle cx="268" cy="84" r="7"></circle><circle cx="196" cy="114" r="8"></circle><circle cx="86" cy="106" r="9"></circle><circle cx="26" cy="90" r="6"></circle><circle cx="104" cy="60" r="6"></circle><circle cx="212" cy="74" r="7"></circle><circle cx="150" cy="104" r="6"></circle><circle cx="176" cy="20" r="6"></circle></g><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="9s" begin="0s" repeatCount="indefinite" path="M38 34 L102 16 L176 20 L228 30 L268 84 L196 114 L150 104 L86 106 L26 90 L38 34" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="6s" begin="-1.5s" repeatCount="indefinite" path="M268 84 L212 74 L176 20 L150 65 L86 106 L104 60 L102 16" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="7s" begin="-3s" repeatCount="indefinite" path="M26 90 L104 60 L150 65 L228 30 L212 74 L150 104 L150 65 L38 34" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="6s" begin="-0.8s" repeatCount="indefinite" path="M196 114 L150 65 L102 16 L38 34 L104 60 L86 106" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="5s" begin="-2.2s" repeatCount="indefinite" path="M228 30 L176 20 L102 16 L150 65 L268 84" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="6.5s" begin="-4s" repeatCount="indefinite" path="M150 104 L212 74 L268 84 L228 30 L150 65 L26 90" calcMode="paced"></animateMotion></circle><circle r="3.4" fill="#F4C622" stroke="#0A1424" stroke-width="1.2" aria-hidden="true"><animateMotion dur="7.5s" begin="-5.2s" repeatCount="indefinite" path="M86 106 L26 90 L38 34 L150 65 L196 114 L268 84 L212 74" calcMode="paced"></animateMotion></circle><circle cx="150" cy="65" r="13" fill="#F45D22"></circle></svg>
+      <p class="card__label is-yellow">Niveau 3 · GraphRAG · IA neurosymbolique</p>
+      <h3 class="h3">L'IA + vos données dotées de sens</h3>
+      <p class="muted">Une <strong>ontologie</strong> décrit votre métier, un <strong>graphe de connaissances</strong> relie vos données entre elles, et l'IA suit ces relations.</p>
+      <p class="card__foot">Une réponse complète, avec le chemin du raisonnement pour la vérifier.</p>
+    </article>
 </div>
-
-<div style="margin-top:48px;display:flex;flex-wrap:wrap;gap:24px">
-<article style="flex:1 1 300px;min-width:0;background:#F5F6F8;border:1px solid #E2E6ED;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:14px">
-<svg viewBox="0 0 300 130" role="img" aria-label="Un point central orange (le modèle d'IA) entouré de points bleus (les bases de données), sans aucun lien" style="width:100%;height:auto"><g fill="#0B6E9B"><circle cx="38" cy="34" r="8"></circle><circle cx="102" cy="16" r="7"></circle><circle cx="228" cy="30" r="9"></circle><circle cx="268" cy="84" r="7"></circle><circle cx="196" cy="114" r="8"></circle><circle cx="86" cy="106" r="9"></circle><circle cx="26" cy="90" r="6"></circle><circle cx="104" cy="60" r="6"></circle><circle cx="212" cy="74" r="7"></circle><circle cx="150" cy="104" r="6"></circle><circle cx="176" cy="20" r="6"></circle></g><circle cx="150" cy="65" r="13" fill="#F45D22"></circle></svg>
-<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#5A6B88">Niveau 1 · LLM</p>
-<h3 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:36px;line-height:1;text-transform:uppercase">L'IA seule</h3>
-<p style="margin:0;color:#2B3A55">Elle ne connaît pas vos données et répond avec conviction, malgré les incertitudes.</p>
-<p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E2E6ED;font-weight:600">Une réponse plausible, mais invérifiable.</p>
-</article>
-<article style="flex:1 1 300px;min-width:0;background:#F5F6F8;border:1px solid #E2E6ED;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:14px">
-<svg viewBox="0 0 300 130" role="img" aria-label="Même schéma, chaque base de données bleue est reliée au point central orange" style="width:100%;height:auto"><g stroke="#F45D22" stroke-width="1.8" stroke-linecap="round"><line x1="38" y1="34" x2="150" y2="65"></line><line x1="102" y1="16" x2="150" y2="65"></line><line x1="228" y1="30" x2="150" y2="65"></line><line x1="268" y1="84" x2="150" y2="65"></line><line x1="196" y1="114" x2="150" y2="65"></line><line x1="86" y1="106" x2="150" y2="65"></line><line x1="26" y1="90" x2="150" y2="65"></line><line x1="104" y1="60" x2="150" y2="65"></line><line x1="212" y1="74" x2="150" y2="65"></line><line x1="150" y1="104" x2="150" y2="65"></line><line x1="176" y1="20" x2="150" y2="65"></line></g><g fill="#0B6E9B"><circle cx="38" cy="34" r="8"></circle><circle cx="102" cy="16" r="7"></circle><circle cx="228" cy="30" r="9"></circle><circle cx="268" cy="84" r="7"></circle><circle cx="196" cy="114" r="8"></circle><circle cx="86" cy="106" r="9"></circle><circle cx="26" cy="90" r="6"></circle><circle cx="104" cy="60" r="6"></circle><circle cx="212" cy="74" r="7"></circle><circle cx="150" cy="104" r="6"></circle><circle cx="176" cy="20" r="6"></circle></g><circle cx="150" cy="65" r="13" fill="#F45D22"></circle></svg>
-<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#0B6E9B">Niveau 2 · RAG</p>
-<h3 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:36px;line-height:1;text-transform:uppercase">L'IA + vos documents</h3>
-<p style="margin:0;color:#2B3A55">Elle retrouve des passages pertinents, mais ne sait pas que « lot », « référence » et « numéro de série » désignent des éléments liés dans trois systèmes.</p>
-<p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E2E6ED;font-weight:600">Une réponse partielle.</p>
-</article>
-<article style="flex:1 1 300px;min-width:0;background:#FFF4EF;border:2px solid #F45D22;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:14px">
-<svg viewBox="0 0 300 130" role="img" aria-label="Même schéma : les bases de données bleues sont reliées entre elles, voisines à voisines, et au point central orange" style="width:100%;height:auto"><g stroke="#0B6E9B" stroke-width="2" stroke-linecap="round"><line x1="38" y1="34" x2="102" y2="16"></line><line x1="102" y1="16" x2="176" y2="20"></line><line x1="176" y1="20" x2="228" y2="30"></line><line x1="228" y1="30" x2="268" y2="84"></line><line x1="268" y1="84" x2="196" y2="114"></line><line x1="86" y1="106" x2="26" y2="90"></line><line x1="26" y1="90" x2="38" y2="34"></line><line x1="104" y1="60" x2="38" y2="34"></line><line x1="104" y1="60" x2="26" y2="90"></line><line x1="104" y1="60" x2="102" y2="16"></line><line x1="104" y1="60" x2="86" y2="106"></line><line x1="212" y1="74" x2="228" y2="30"></line><line x1="212" y1="74" x2="268" y2="84"></line><line x1="212" y1="74" x2="196" y2="114"></line><line x1="176" y1="20" x2="212" y2="74"></line><line x1="150" y1="104" x2="196" y2="114"></line><line x1="150" y1="104" x2="212" y2="74"></line><line x1="86" y1="106" x2="150" y2="104"></line></g><g stroke="#F45D22" stroke-width="1.8" stroke-linecap="round"><line x1="38" y1="34" x2="150" y2="65"></line><line x1="102" y1="16" x2="150" y2="65"></line><line x1="228" y1="30" x2="150" y2="65"></line><line x1="268" y1="84" x2="150" y2="65"></line><line x1="196" y1="114" x2="150" y2="65"></line><line x1="86" y1="106" x2="150" y2="65"></line><line x1="26" y1="90" x2="150" y2="65"></line><line x1="104" y1="60" x2="150" y2="65"></line><line x1="212" y1="74" x2="150" y2="65"></line><line x1="150" y1="104" x2="150" y2="65"></line><line x1="176" y1="20" x2="150" y2="65"></line></g><g fill="#0B6E9B"><circle cx="38" cy="34" r="8"></circle><circle cx="102" cy="16" r="7"></circle><circle cx="228" cy="30" r="9"></circle><circle cx="268" cy="84" r="7"></circle><circle cx="196" cy="114" r="8"></circle><circle cx="86" cy="106" r="9"></circle><circle cx="26" cy="90" r="6"></circle><circle cx="104" cy="60" r="6"></circle><circle cx="212" cy="74" r="7"></circle><circle cx="150" cy="104" r="6"></circle><circle cx="176" cy="20" r="6"></circle></g><circle cx="150" cy="65" r="13" fill="#F45D22"></circle></svg>
-<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#866400">Niveau 3 · GraphRAG · IA neurosymbolique</p>
-<h3 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:36px;line-height:1;text-transform:uppercase">L'IA + vos données dotées de sens</h3>
-<p style="margin:0;color:#2B3A55">Une <strong style="color:#0A1424">ontologie</strong> décrit votre métier, un <strong style="color:#0A1424">graphe de connaissances</strong> relie vos données entre elles, et l'IA suit ces relations.</p>
-<p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #D7DCE5;font-weight:600">Une réponse complète, avec le chemin du raisonnement pour la vérifier.</p>
-</article>
-</div>
-
-<div style="margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px">
-<p style="margin:0;max-width:30em;font-family:'Instrument Serif',serif;font-style:italic;font-size:36px;line-height:1.15">La différence ne vient pas du modèle d'IA, mais de ce que votre organisation lui donne à <span style="color:#B8400F">comprendre</span>.</p>
-<a class="btn-primary" href="#" style="background:#F45D22;color:#0A1424;text-decoration:none;font-weight:600;font-size:17px;padding:16px 30px;border-radius:4px;min-height:52px;display:inline-flex;align-items:center">Comprendre notre approche</a>
-</div>
-</div>
+    <div class="cta-row">
+      <p class="quote">La différence ne vient pas du modèle d'IA, mais du <span class="c-orange">sens</span> que vos données lui apportent.</p>
+      <a class="btn btn--primary" href="reveler/index.html">Comprendre notre approche</a>
+    </div>
+  </div>
 </section>
 
-<!-- 4. PARCOURS PAR BESOIN -->
-<section id="reveler" style="background:#F5F6F8;border-top:1px solid #E2E6ED;border-bottom:1px solid #E2E6ED">
-<div style="max-width:1240px;margin:0 auto;padding:104px 40px">
-<p style="margin:0 0 20px;font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#866400">NOS TROIS APPROCHES</p>
-<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:64px;line-height:.98;text-transform:uppercase">TRANSFORMER VOS DONNÉES DISPERSÉES EN CONNAISSANCES EXPLOITABLES PAR VOS OUTILS IA</h2>
-<div style="margin:24px 0 0;max-width:40em;font-size:20px;line-height:1.5;color:#2B3A55"><p style="margin:0">Nous associons ontologies, ingénierie des connaissances et IA neurosymbolique pour concevoir des solutions intelligentes adaptées à vos enjeux métier, scientifiques et industriels.</p></div>
-<div style="margin-top:56px;display:flex;flex-wrap:wrap;gap:24px">
-<article style="flex:1 1 320px;min-width:0;background:#F0F2F6;border-top:8px solid #0B6E9B;padding:36px 32px 32px;display:flex;flex-direction:column">
-<h3 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:56px;line-height:1;white-space:nowrap;text-transform:uppercase;color:#0B6E9B">Révéler</h3>
-<p style="margin:20px 0 0;font-size:22px;line-height:1.3;font-weight:600"> STAGING ----- Donnez du sens à vos données et rendez les exploitables pour vos équipe et outils IA.</p>
-<ul style="margin:24px 0 0;padding:0;list-style:none;color:#2B3A55">
-<li style="padding:10px 0;border-top:1px solid #E2E6ED">Check-up sémantique · 10-15 jours</li>
-<li style="padding:10px 0;border-top:1px solid #E2E6ED">Proof of concept</li>
-<li style="padding:10px 0;border-top:1px solid #E2E6ED">Déploiement</li><li style="padding:10px 0;border-top:1px solid #E2E6ED">Maintenance d'ontologies</li>
-</ul>
-<a href="#" style="margin-top:auto;padding-top:28px;font-weight:600">Découvrir Révéler →</a>
-</article>
-<article style="flex:1 1 320px;min-width:0;background:#F0F2F6;border-top:8px solid #F45D22;padding:36px 32px 32px;display:flex;flex-direction:column">
-<h3 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:56px;line-height:1;white-space:nowrap;text-transform:uppercase;color:#B8400F">Innover</h3>
-<p style="margin:20px 0 0;font-size:22px;line-height:1.3;font-weight:600">Grâce à la recherche, nous créons les innovations data et IA de demain pour les implémenter chez vous.</p>
-<ul style="margin:24px 0 0;padding:0;list-style:none;color:#2B3A55">
-<li style="padding:10px 0;border-top:1px solid #E2E6ED">La recherche, coeur de l'innovation</li>
-<li style="padding:10px 0;border-top:1px solid #E2E6ED">Implémentation des innovations en entreprises</li>
-</ul>
-<a href="#" style="margin-top:auto;padding-top:28px;font-weight:600">Découvrir Innover →</a>
-</article>
-<article style="flex:1 1 320px;min-width:0;background:#F0F2F6;border-top:8px solid #866400;padding:36px 32px 32px;display:flex;flex-direction:column">
-<h3 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:56px;line-height:1;white-space:nowrap;text-transform:uppercase;color:#866400">TRANSMETTRE</h3>
-<p style="margin:20px 0 0;font-size:22px;line-height:1.3;font-weight:600">Faites de vos connaissances interne, une expertise à forte valeur ajoutée.</p>
-<ul style="margin:24px 0 0;padding:0;list-style:none;color:#2B3A55">
-<li style="padding:10px 0;border-top:1px solid #E2E6ED">Sensibilisation des CODIR et COMEX</li>
-<li style="padding:10px 0;border-top:1px solid #E2E6ED">Formations techniques</li>
-<li style="padding:10px 0;border-top:1px solid #E2E6ED">Conseil d'experts (intervention ponctuelle)</li><li style="padding:10px 0;border-top:1px solid #E2E6ED;position:relative">Accompagnement à long terme</li>
-</ul>
-<a href="#" style="margin-top:auto;padding-top:28px;font-weight:600">Découvrir Faire grandir →</a>
-</article>
+<!-- Nos trois approches -->
+<section class="section section--alt" id="approches">
+  <div class="wrap">
+    <div class="section-head">
+  <p class="eyebrow eyebrow--yellow">Nos trois approches</p>
+  <h2 class="h2">Transformer vos données dispersées en connaissances exploitables par vos IA</h2>
+  <p class="lead">Nous associons ontologies, ingénierie des connaissances et IA neurosymbolique pour concevoir des solutions intelligentes adaptées à vos enjeux métier, scientifiques et industriels.</p>
 </div>
+    <div class="carousel carousel--3" role="region" aria-roledescription="carrousel" aria-label="Transformer vos données dispersées en connaissances exploitables par vos IA" tabindex="0" data-carousel>
+<article class="card card--approach card--top is-blue">
+      <h3 class="h3 h3--xl">Révéler</h3>
+      <p class="card__sub">Donnez du sens à vos données et rendez-les exploitables pour vos équipes et outils IA.</p>
+      <ul class="lines lines--compact"><li>Check-up sémantique</li><li>Proof of concept</li><li>Développement d'artefacts sémantiques</li><li>Déploiement</li></ul>
+      <a class="card__link" href="reveler/index.html">Découvrir Révéler →</a>
+    </article><article class="card card--approach card--top is-orange">
+      <h3 class="h3 h3--xl">Innover</h3>
+      <p class="card__sub">Grâce à la recherche, nous créons les innovations data et IA de demain pour les implémenter chez vous.</p>
+      <ul class="lines lines--compact"><li>La recherche, cœur de l'innovation</li><li>Implémentation des innovations en entreprises</li></ul>
+      <a class="card__link" href="innover/index.html">Découvrir Innover →</a>
+    </article><article class="card card--approach card--top is-yellow">
+      <h3 class="h3 h3--xl">Transmettre</h3>
+      <p class="card__sub">Diffuser nos connaissances à vos équipes, c'est aussi faire grandir l'entreprise à long terme.</p>
+      <ul class="lines lines--compact"><li>Acculturation des CODIR et COMEX</li><li>Formations techniques</li><li>Conseil d'experts (intervention ponctuelle)</li><li>Accompagnement à long terme</li></ul>
+      <a class="card__link" href="transmettre/index.html">Découvrir Transmettre →</a>
+    </article>
 </div>
+  </div>
 </section>
 
-<!-- 5. POURQUOI NOUS (section claire) -->
-<section style="background:#F2F0EA;color:#0A1424">
-<div style="max-width:1240px;margin:0 auto;padding:104px 40px;display:flex;flex-wrap:wrap;gap:56px 80px">
-<div style="flex:1 1 380px;min-width:0">
-<p style="margin:0 0 20px;font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#B8400F">PAS UN SIMPLE CABINET DE CONSEIL DATA ET IA</p>
-<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:72px;line-height:.95;text-transform:uppercase;position:relative;max-width:508px">Nous créons la solution au coeur de votre problème : <br>donner du sens à vos datA.<br></h2>
-<p style="margin:40px 0 0;font-family:'Instrument Serif',serif;font-style:italic;font-size:44px;line-height:1.2;color:#0A1424">Where data gains <span style="color:rgb(184,64,15)">meaning</span>, <br>AI gains <span style="color:rgb(244,93,34)">power</span>.</p>
-</div>
-<div style="flex:1 1 460px;min-width:0">
-<div style="display:flex;gap:24px;padding:24px 0;border-top:2px solid #0A1424">
-<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:56px;line-height:1;color:#F45D22;min-width:64px">1</p>
-<div><h3 style="margin:0 0 6px;font-size:22px;font-weight:600;line-height:1.25">La maîtrise des fondements de l'IA</h3><p style="margin:0;color:#2B3A55">Ontologies, architectures sémantiques et IA neurosymbolique : des compétences rares au service de vos projets.</p></div>
-</div>
-<div style="display:flex;gap:24px;padding:24px 0;border-top:1px solid #B9B4A8">
-<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:56px;line-height:1;color:#F45D22;min-width:64px">2</p>
-<div><h3 style="margin:0 0 6px;font-size:22px;font-weight:600;line-height:1.25">Issus de la recherche européenne</h3><p style="margin:0;color:#2B3A55">Depuis 2014, nous créons et transformons des avancées scientifiques en approches applicables en entreprises.</p></div>
-</div>
-<div style="display:flex;gap:24px;padding:24px 0;border-top:1px solid #B9B4A8">
-<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:56px;line-height:1;color:#F45D22;min-width:64px">3</p>
-<div><h3 style="margin:0 0 6px;font-size:22px;font-weight:600;line-height:1.25">Un réseau international d'experts</h3><p style="margin:0;color:#2B3A55">Mobilisable selon vos besoins.</p></div>
-</div>
-<div style="display:flex;gap:24px;padding:24px 0;border-top:1px solid #B9B4A8">
-<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:56px;line-height:1;color:#F45D22;min-width:64px">4</p>
-<div><h3 style="margin:0 0 6px;font-size:22px;font-weight:600;line-height:1.25">Une approche pragmatique</h3><p style="margin:0;color:#2B3A55">Un périmètre limité, un cas d'usage concret, une valeur démontrée avant d'étendre.</p></div>
-</div>
-<div style="display:flex;gap:24px;padding:24px 0;border-top:1px solid #B9B4A8;border-bottom:2px solid #0A1424">
-<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:56px;line-height:1;color:#F45D22;min-width:64px">5</p>
-<div><h3 style="margin:0 0 6px;font-size:22px;font-weight:600;line-height:1.25">Une vulgarisation pour une meilleure adoption</h3><p style="margin:0;color:#2B3A55">De la direction aux équipes techniques, chacun comprend l'enjeu, la démarche et ce qu'il peut en attendre.</p></div>
-</div>
-</div>
-</div>
+<!-- Pourquoi nous (section claire) -->
+<section class="section section--light">
+  <div class="wrap split split--why">
+    <div class="split__a">
+      <p class="eyebrow eyebrow--rust">Pas un simple cabinet de conseil data et IA</p>
+      <h2 class="h2 h2--why">Nous créons la solution au cœur de votre problème : donner du sens à vos data.</h2>
+      <p class="quote quote--lg why__sign">Where data gains <span class="c-rust">meaning</span>, <br>AI gains <span class="c-orange">power</span>.</p>
+    </div>
+    <ol class="why-list split__b">
+      <li class="why-list__row">
+        <span class="why-list__num" aria-hidden="true">1</span>
+        <div><h3 class="h3-text">Des compétences rares</h3><p>Ontologies, architectures sémantiques et IA neuro-symbolique : nous maîtrisons les fondamentaux de l'ingénierie de connaissance nécessaires pour la réussite de vos projets Data et IA.</p></div>
+      </li><li class="why-list__row">
+        <span class="why-list__num" aria-hidden="true">2</span>
+        <div><h3 class="h3-text">Issus de la recherche européenne</h3><p>Depuis 2014, nous créons et transformons des avancées scientifiques en approches applicables en entreprises.</p></div>
+      </li><li class="why-list__row">
+        <span class="why-list__num" aria-hidden="true">3</span>
+        <div><h3 class="h3-text">Un réseau international d'experts</h3><p>Mobilisable selon vos besoins.</p></div>
+      </li><li class="why-list__row">
+        <span class="why-list__num" aria-hidden="true">4</span>
+        <div><h3 class="h3-text">Des choix souverains</h3><p>Convaincus de l'importance de la souveraineté européenne, nous privilégions des outils souverains pour vos projets Data et IA.</p></div>
+      </li><li class="why-list__row">
+        <span class="why-list__num" aria-hidden="true">5</span>
+        <div><h3 class="h3-text">Engagés pour l'open source</h3><p>Nous nous appuyons sur l'open source et les standards ouverts : vous restez maîtres de vos données, sans dépendre d'un éditeur.</p></div>
+      </li>
+    </ol>
+  </div>
 </section>
 
-<!-- 6. USE CASES -->
-<section id="insights">
-<div style="max-width:1240px;margin:0 auto;padding:104px 40px 32px">
-<p style="margin:0 0 20px;font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#0B6E9B">CAS D'USAGE INDUSTRIELS · PROJET ONTOCOMMONS</p>
-<h2 style="margin:0;max-width:12em;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:64px;line-height:.98;text-transform:uppercase">WEB SÉMANTIQUE ET ONTOLOGIE: 5 CAS D'USAGE EUROPÉENS</h2>
-<p style="margin:28px 0 0;max-width:46em;font-size:19px;color:#2B3A55">Découvrez 5 success stories de mise en place de méthodologies du Web Sémantique et d'ontologies permettant de relier des données hétérogènes, partager un langage commun et fiabiliser l'IA.</p>
+<!-- Cas d'usage OntoCommons : défilement conservé en desktop (.carousel--keep) -->
+<section class="section section--cases">
+  <div class="wrap">
+    <div class="section-head">
+  <p class="eyebrow eyebrow--blue">Cas d'usage industriels · Projet OntoCommons</p>
+  <h2 class="h2">Web sémantique et ontologie : 5 cas d'usage européens</h2>
+  <p class="lead">Découvrez 5 success stories de mise en place d'ontologies et de graphes de connaissance permettant de relier des données hétérogènes, partager un langage commun et fiabiliser l'IA.</p>
 </div>
-<div style="max-width:1240px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:16px"><p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5A6B88">5 CAS À PARCOURIR</p><div style="display:flex;gap:12px"><button type="button" id="cas-prev" aria-label="Cas précédent" style="width:56px;height:56px;border-radius:50%;border:2px solid #F45D22;background:#FFFFFF;color:#B8400F;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button type="button" id="cas-next" aria-label="Cas suivant" style="width:56px;height:56px;border-radius:50%;border:2px solid #F45D22;background:#FFFFFF;color:#B8400F;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div></div>
-<div class="cas-scroller" id="cas-scroller" tabindex="0" role="region" aria-label="Cinq cas d'usage, défilement horizontal" style="display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;padding:32px 40px 40px;scroll-snap-type:x mandatory">
-<article style="flex:0 0 360px;scroll-snap-align:start;background:#F0F2F6;border:1px solid #E2E6ED;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px">
-<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#866400">Aéronautique</p>
-<h3 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:34px;line-height:1;text-transform:uppercase">Rapprocher conception et assemblage</h3>
-<p style="margin:0;color:#5A6B88;font-size:15px">Faire dialoguer la conception des systèmes industriels et l'assemblage d'un avion.</p>
-<p style="margin:0;font-size:16px">Les connaissances métier deviennent explicites, et les décisions prises en conception comme en assemblage sont mieux tracées.</p>
-<p style="margin:auto 0 0;padding-top:12px;font-size:13px;color:#5A6B88">ISO/IEC 21838 · IOF-Core</p>
-<a href="https://ontocommons.eu/demonstrators/airbus-design-and-manifacturing" style="font-size:15px;font-weight:600;padding:8px 0">Source : OntoCommons, cas Airbus →</a>
-</article>
-<article style="flex:0 0 360px;scroll-snap-align:start;background:#F0F2F6;border:1px solid #E2E6ED;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px">
-<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#866400">Distribution</p>
-<h3 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:34px;line-height:1;text-transform:uppercase">Sortir la connaissance client des silos</h3>
-<p style="margin:0;color:#5A6B88;font-size:15px">La connaissance des besoins et des problèmes des clients est dispersée dans des silos de données.</p>
-<p style="margin:0;font-size:16px">Un graphe de connaissances connecte ces données et les rend utilisables dans tous les services et systèmes.</p>
-<p style="margin:auto 0 0;padding-top:12px;font-size:13px;color:#5A6B88">Graphe de connaissances</p>
-<a href="https://ontocommons.eu/demonstrators/ikea-knowledge-graph" style="font-size:15px;font-weight:600;padding:8px 0">Source : OntoCommons, cas IKEA →</a>
-</article>
-<article style="flex:0 0 360px;scroll-snap-align:start;background:#F0F2F6;border:1px solid #E2E6ED;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px">
-<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#866400">Industrie</p>
-<h3 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:34px;line-height:1;text-transform:uppercase">Un accès unifié aux données d'ingénierie</h3>
-<p style="margin:0;color:#5A6B88;font-size:15px">Les données d'ingénierie électrique, mécanique et d'automatisation sont éparpillées entre des outils hétérogènes.</p>
-<p style="margin:0;font-size:16px">Une bibliothèque d'ontologies donne un accès intégré à ces données. Le cas vise aussi à rendre les décisions de l'IA plus transparentes grâce à l'explicabilité.</p>
-<p style="margin:auto 0 0;padding-top:12px;font-size:13px;color:#5A6B88">ISO 15936 · OPC-UA · eClass</p>
-<a href="https://ontocommons.eu/demonstrators/siemens-digital-manufacturing" style="font-size:15px;font-weight:600;padding:8px 0">Source : OntoCommons, cas Siemens →</a>
-</article>
-<article style="flex:0 0 360px;scroll-snap-align:start;background:#F0F2F6;border:1px solid #E2E6ED;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px">
-<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#866400">Agriculture</p>
-<h3 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:34px;line-height:1;text-transform:uppercase">Faire parler des objets connectés différents</h3>
-<p style="margin:0;color:#5A6B88;font-size:15px">Capteurs et appareils IoT utilisent des protocoles et des structures de données différents.</p>
-<p style="margin:0;font-size:16px">Une ontologie IIoT unifiée, en cours de développement et fondée sur la norme IEEE 1872, les décrit de façon commune.</p>
-<p style="margin:auto 0 0;padding-top:12px;font-size:13px;color:#5A6B88">IEEE 1872 · IoT-Lite</p>
-<a href="https://ontocommons.eu/demonstrators/solution-soilless-culture-nutrient" style="font-size:15px;font-weight:600;padding:8px 0">Source : OntoCommons, culture hors-sol →</a>
-</article>
-<article style="flex:0 0 360px;scroll-snap-align:start;background:#F0F2F6;border:1px solid #E2E6ED;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px">
-<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#866400">Matériaux</p>
-<h3 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:34px;line-height:1;text-transform:uppercase">Réduire le nombre d'essais</h3>
-<p style="margin:0;color:#5A6B88;font-size:15px">Connaître le comportement d'un matériau selon ses conditions d'usage demande de nombreux essais.</p>
-<p style="margin:0;font-size:16px">Une recherche fédérée dans les bases, articles et essais passés vise à réutiliser l'existant plutôt que refaire des expériences.</p>
-<p style="margin:auto 0 0;padding-top:12px;font-size:13px;color:#5A6B88">EMMO</p>
-<a href="https://ontocommons.eu/demonstrators/materials-tribological-characterisation" style="font-size:15px;font-weight:600;padding:8px 0">Source : OntoCommons, tribologie →</a>
-</article>
+    <div class="carousel-bar">
+      <p class="carousel-bar__count">5 cas à parcourir</p>
+      <div class="carousel-nav" data-carousel-nav="cases">
+        <button type="button" class="carousel-nav__btn" data-dir="-1" aria-label="Cas précédent"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="carousel-nav__btn" data-dir="1" aria-label="Cas suivant"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+
+    <div id="cases" class="carousel carousel--keep" role="region" aria-roledescription="carrousel" aria-label="Web sémantique et ontologie : 5 cas d'usage européens" tabindex="0" data-carousel>
+<article class="card card--case">
+      <div class="case-logo">Logo Aibel</div>
+      <p class="card__label is-yellow">Achats &amp; matériaux</p>
+      <h3 class="h3">Fiabiliser les achats de matériaux</h3>
+      <p class="card__desc">Comparer les nuances de matériaux des normes EN, ISO et ASTM avec les fiches matériaux internes.</p>
+      <p class="card__body">Le raisonnement automatique repère les nuances équivalentes et les incohérences. Les données matériaux circulent enfin entre services et partenaires.</p>
+      <p class="card__tags">ISO 15926-14 · ChEBI · SKOS</p>
+      <a class="card__link card__link--sm" href="https://ontocommons.eu/demonstrators/aibel-procurement" target="_blank" rel="noopener">Source : OntoCommons, cas Aibel →</a>
+    </article><article class="card card--case">
+      <div class="case-logo">Logo Airbus</div>
+      <p class="card__label is-yellow">Aéronautique</p>
+      <h3 class="h3">Rapprocher conception et assemblage</h3>
+      <p class="card__desc">Faire dialoguer la conception des systèmes industriels et l'assemblage d'un avion.</p>
+      <p class="card__body">Les connaissances métier deviennent explicites, et les décisions prises en conception comme en assemblage sont mieux tracées.</p>
+      <p class="card__tags">ISO/IEC 21838 · IOF-Core</p>
+      <a class="card__link card__link--sm" href="https://ontocommons.eu/demonstrators/airbus-design-and-manifacturing" target="_blank" rel="noopener">Source : OntoCommons, cas Airbus →</a>
+    </article><article class="card card--case">
+      <div class="case-logo">Logo Bosch</div>
+      <p class="card__label is-yellow">Industrie 4.0</p>
+      <h3 class="h3">Unifier les données d'usine</h3>
+      <p class="card__desc">Relier capteurs, spécifications de procédés et données SAP historiques dans une usine de microélectronique.</p>
+      <p class="card__body">On interroge toutes les données depuis un seul point pour l'analyse et les KPI, et les modèles de machine learning deviennent explicables.</p>
+      <p class="card__tags">IEC 62264 · Bosch I4.0 Core</p>
+      <a class="card__link card__link--sm" href="https://ontocommons.eu/demonstrators/bosch-manifacturing" target="_blank" rel="noopener">Source : OntoCommons, cas Bosch →</a>
+    </article><article class="card card--case">
+      <div class="case-logo">Logo IKEA</div>
+      <p class="card__label is-yellow">Retail &amp; ameublement</p>
+      <h3 class="h3">Décloisonner la connaissance client</h3>
+      <p class="card__desc">Relier tout ce que l'entreprise sait de la vie à la maison, des besoins et des attentes de ses clients.</p>
+      <p class="card__body">Un graphe de connaissances rend ces données utilisables par tous les services et systèmes, au cœur de la transformation numérique.</p>
+      <p class="card__tags">Graphe de connaissances</p>
+      <a class="card__link card__link--sm" href="https://ontocommons.eu/demonstrators/ikea-knowledge-graph" target="_blank" rel="noopener">Source : OntoCommons, cas IKEA →</a>
+    </article><article class="card card--case">
+      <div class="case-logo">Logo Siemens</div>
+      <p class="card__label is-yellow">Automatisation industrielle</p>
+      <h3 class="h3">Accélérer l'ingénierie d'automatisation</h3>
+      <p class="card__desc">Réunir les données électriques, mécaniques et logicielles dispersées dans de multiples outils et sites.</p>
+      <p class="card__body">Les ingénieurs ont accès à une vue intégrée de leurs données, et les décisions prises par l'IA deviennent explicables.</p>
+      <p class="card__tags">ISO 15926 · eCl@ss · OPC UA · SSN</p>
+      <a class="card__link card__link--sm" href="https://ontocommons.eu/demonstrators/siemens-digital-manufacturing" target="_blank" rel="noopener">Source : OntoCommons, cas Siemens →</a>
+    </article>
 </div>
-<div style="max-width:1240px;margin:0 auto;padding:16px 40px 104px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px">
-<p style="margin:0;max-width:30em;font-family:'Instrument Serif',serif;font-style:italic;font-size:34px;line-height:1.15">Et dans votre secteur ? Identifions ensemble le cas d'usage qui démontrerait le plus vite la valeur d'une meilleure connexion entre vos données.</p>
-<a class="btn-primary" href="#contact" style="background:#F45D22;color:#0A1424;text-decoration:none;font-weight:600;font-size:17px;padding:16px 30px;border-radius:4px;min-height:52px;display:inline-flex;align-items:center">Discuter de votre cas d'usage</a>
-</div>
+    <div class="cta-row">
+      <p class="quote">Et dans votre secteur ? Identifions ensemble le cas d'usage qui démontrerait le plus vite la valeur d'une meilleure connexion entre vos données.</p>
+      <a class="btn btn--primary" href="#contact">Discuter de votre cas d'usage</a>
+    </div>
+  </div>
 </section>
 
-<!-- 7. FAQ -->
-<section style="background:#F5F6F8;border-top:1px solid #E2E6ED;border-bottom:1px solid #E2E6ED">
-<div style="max-width:1240px;margin:0 auto;padding:104px 40px;display:flex;flex-wrap:wrap;gap:48px 72px">
-<div style="flex:1 1 320px;min-width:0">
-<p style="margin:0 0 20px;font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#866400">Questions fréquentes</p>
-<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:64px;line-height:.98;text-transform:uppercase">Ce que l'on nous demande souvent</h2>
-</div>
-<div style="flex:2 1 520px;min-width:0">
-<details open style="border-top:1px solid #D7DCE5;padding:6px 0">
-<summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 0;font-size:21px;font-weight:600;min-height:44px">Qu'est-ce qu'une ontologie, concrètement ?<span class="faq-plus" aria-hidden="true" style="font-size:32px;line-height:1;color:#B8400F">+</span></summary>
-<p style="margin:0 0 20px;color:#2B3A55;max-width:40em">Une modélisation formelle des concepts de votre métier, de leurs propriétés et de leurs relations. Elle donne à vos équipes comme à vos systèmes une compréhension commune de vos données.</p>
-</details>
-<details style="border-top:1px solid #D7DCE5;padding:6px 0">
-<summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 0;font-size:21px;font-weight:600;min-height:44px">Quel lien entre web sémantique et IA ?<span class="faq-plus" aria-hidden="true" style="font-size:32px;line-height:1;color:#B8400F">+</span></summary>
-<p style="margin:0 0 20px;color:#2B3A55;max-width:40em">Le web sémantique regroupe les standards (RDF, OWL, SPARQL) qui décrivent les données avec un sens explicite et les relient entre systèmes. Cette base permet à une IA d'interpréter vos informations au lieu de simplement les retrouver.</p>
-</details>
-<details style="border-top:1px solid #D7DCE5;padding:6px 0">
-<summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 0;font-size:21px;font-weight:600;min-height:44px">Qu'est-ce que le GraphRAG et pourquoi parler d'IA neurosymbolique ?<span class="faq-plus" aria-hidden="true" style="font-size:32px;line-height:1;color:#B8400F">+</span></summary>
-<p style="margin:0 0 20px;color:#2B3A55;max-width:40em">Le GraphRAG fait appuyer une IA générative sur un graphe de connaissances. L'approche est dite neurosymbolique car elle associe un modèle de langage à des connaissances structurées et explicites, ce qui rend les réponses plus fiables et vérifiables.</p>
-</details>
-<details style="border-top:1px solid #D7DCE5;padding:6px 0">
-<summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 0;font-size:21px;font-weight:600;min-height:44px">J'ai déjà connecté mes outils avec n8n ou des agents, et ça fonctionne donc pourquoi prévoir des ontologies ?<span class="faq-plus" aria-hidden="true" style="font-size:32px;line-height:1;color:#B8400F">+</span></summary>
-<p style="margin:0 0 20px;color:#2B3A55;max-width:40em">C'est une bonne première étape : connecter les outils automatise déjà des flux. La question est de savoir si vos systèmes comprennent aussi le sens des données qu'ils manipulent. Quand les informations sont ambiguës ou mal contextualisées, une automatisation peut fonctionner tout en produisant des résultats peu pertinents.</p>
-</details>
-<details style="border-top:1px solid #D7DCE5;border-bottom:1px solid #D7DCE5;padding:6px 0">
-<summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 0;font-size:21px;font-weight:600;min-height:44px">Mes données sont trop nombreuses, par où commencer ?<span class="faq-plus" aria-hidden="true" style="font-size:32px;line-height:1;color:#B8400F">+</span></summary>
-<p style="margin:0 0 20px;color:#2B3A55;max-width:40em">Pas besoin de tout traiter en même temps. Nous partons d'un périmètre limité, choisi selon vos priorités métier et un cas d'usage concret, pour valider l'approche avant de l'étendre.</p>
-</details>
-</div>
-</div>
+<!-- FAQ -->
+<section class="section section--alt">
+  <div class="wrap split split--faq">
+    <div class="split__a">
+      <p class="eyebrow eyebrow--yellow">Questions fréquentes</p>
+      <h2 class="h2">Ce que l'on nous demande souvent</h2>
+    </div>
+    <div class="split__b"><div class="faq"><details class="faq__item" open>
+  <summary class="faq__q">Qu'est-ce qu'une ontologie ?<span class="faq__plus" aria-hidden="true">+</span></summary>
+  <div class="faq__a"><p>Une ontologie est une modélisation formelle des concepts de votre métier, de leurs propriétés et de leurs relations. Elle fournit à vos équipes et à vos systèmes une compréhension commune de vos données.</p></div>
+</details><details class="faq__item">
+  <summary class="faq__q">Quel est le lien entre web sémantique et IA ?<span class="faq__plus" aria-hidden="true">+</span></summary>
+  <div class="faq__a"><p>Le web sémantique regroupe les standards (RDF, OWL, SPARQL) qui permettent de représenter le sens et les liens dans un format exploitable par les humains et les machines. Cette base permet à une IA d'interpréter vos informations au lieu de simplement les retrouver.</p></div>
+</details><details class="faq__item">
+  <summary class="faq__q">Qu'est-ce que le GraphRAG et pourquoi parler d'IA neurosymbolique ?<span class="faq__plus" aria-hidden="true">+</span></summary>
+  <div class="faq__a"><p>Le GraphRAG permet à une IA générative de s'appuyer sur un graphe de connaissances. L'approche est dite neurosymbolique car elle associe un modèle de langage à des connaissances structurées et explicites, ce qui rend les réponses plus fiables et vérifiables.</p></div>
+</details><details class="faq__item">
+  <summary class="faq__q">J'ai déjà connecté mes outils avec n8n ou des agents. Pourquoi prévoir des ontologies ?<span class="faq__plus" aria-hidden="true">+</span></summary>
+  <div class="faq__a"><p>C'est une bonne première étape : connecter les outils automatise déjà des flux. La question est de savoir si vos systèmes comprennent aussi le sens des données qu'ils manipulent. Quand les informations sont ambiguës ou mal contextualisées, une automatisation peut fonctionner tout en produisant des résultats peu pertinents.</p></div>
+</details><details class="faq__item">
+  <summary class="faq__q">Mes données sont trop nombreuses, par où commencer ?<span class="faq__plus" aria-hidden="true">+</span></summary>
+  <div class="faq__a"><p>Pas besoin de tout traiter en même temps. Nous partons d'un périmètre limité, choisi selon vos priorités métier et un cas d'usage concret, pour valider l'approche avant de l'étendre.</p></div>
+</details></div></div>
+  </div>
 </section>
 
-<!-- 9. CTA FINAL -->
-<section id="contact" style="background:#F45D22;color:#0A1424">
-<div style="max-width:1240px;margin:0 auto;padding:104px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:56px 72px">
-<div style="flex:1 1 420px;min-width:0">
-<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:96px;line-height:.92;text-transform:uppercase">Parlons de vos données</h2>
-<p style="margin:28px 0 0;max-width:30em;font-size:20px;line-height:1.5">Un premier échange pour identifier le cas d'usage qui démontrerait le plus vite la valeur d'une meilleure connexion entre vos données.</p>
-</div>
-<form style="flex:1 1 380px;min-width:0;background:#FFFFFF;color:#0A1424;border-radius:6px;padding:36px;display:flex;flex-direction:column;gap:20px">
-<div style="display:flex;flex-direction:column;gap:8px"><label for="f-nom" style="font-size:15px;font-weight:600">Nom</label><input id="f-nom" type="text" style="height:48px;padding:0 14px;border:1px solid #828FA6;border-radius:4px;background:#F0F2F6;color:#0A1424;font-family:inherit;font-size:16px"><label for="f-prenom" style="font-size:15px;font-weight:600">Prénom</label>
-<input id="f-prenom" type="text" style="height:48px;padding:0 14px;border:1px solid #828FA6;border-radius:4px;background:#F0F2F6;color:#0A1424;font-family:inherit;font-size:16px"></div>
-<div style="display:flex;flex-direction:column;gap:8px"><label for="f-ent" style="font-size:15px;font-weight:600">Entreprise</label><input id="f-ent" type="text" style="height:48px;padding:0 14px;border:1px solid #828FA6;border-radius:4px;background:#F0F2F6;color:#0A1424;font-family:inherit;font-size:16px"><label for="f-mail" style="font-size:15px;font-weight:600">E-mail professionnel</label><input id="f-mail" type="email" style="height:48px;padding:0 14px;border:1px solid #828FA6;border-radius:4px;background:#F0F2F6;color:#0A1424;font-family:inherit;font-size:16px"></div>
-<div style="display:flex;flex-direction:column;gap:8px"><label for="f-msg" style="font-size:15px;font-weight:600">Quel est votre enjeu ?</label><textarea id="f-msg" rows="3" style="padding:12px 14px;border:1px solid #828FA6;border-radius:4px;background:#F0F2F6;color:#0A1424;font-family:inherit;font-size:16px;resize:vertical"></textarea></div>
-<button type="button" class="btn-primary" style="background:#F45D22;color:#0A1424;border:0;font-family:inherit;font-weight:600;font-size:17px;padding:16px 30px;border-radius:4px;min-height:52px;cursor:pointer">Discuter de votre projet</button>
-</form>
-</div>
+<section class="contact contact--light" id="contact">
+  <div class="wrap contact__in">
+    <div class="contact__text">
+      <h2 class="h2 h2--cta">Parlons de vos données</h2>
+      <p class="contact__lead">Un premier échange pour identifier le cas d'usage qui démontrerait le plus vite la valeur d'une meilleure connexion entre vos données.</p>
+    </div>
+    <form class="form" id="form-home" data-form-type="contact" novalidate data-form>
+    <input type="hidden" name="form_type" value="contact"><input type="hidden" name="lang" value="fr"><input type="hidden" name="page" value="home">
+    <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="form__row"><div class="field">
+      <label for="home-lastname">Nom</label>
+      <input class="input" id="home-lastname" name="lastname" type="text" autocomplete="family-name">
+    </div><div class="field">
+      <label for="home-firstname">Prénom</label>
+      <input class="input" id="home-firstname" name="firstname" type="text" autocomplete="given-name">
+    </div></div>
+    <div class="field">
+      <label for="home-email">E-mail professionnel <span class="req" aria-hidden="true">*</span></label>
+      <input class="input" id="home-email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="home-company">Entreprise</label>
+      <input class="input" id="home-company" name="company" type="text" autocomplete="organization">
+    </div>
+    <div class="field">
+      <label for="home-role">Poste</label>
+      <input class="input" id="home-role" name="role" type="text" autocomplete="organization-title">
+    </div>
+    <div class="field">
+      <label for="home-offer">Offre</label>
+      <select class="sel" id="home-offer" name="offer"><option value="">Choisir une offre</option><optgroup label="Révéler"><option value="checkup">Check-up sémantique</option><option value="poc">Proof of Concept</option><option value="artefacts">Développement d'artefacts sémantiques</option><option value="deploiement">Déploiement</option></optgroup><optgroup label="Innover"><option value="collab-eu">Collaboration sur un projet européen</option><option value="implementation">Implémentation d'innovation en entreprise</option></optgroup><optgroup label="Transmettre"><option value="codir">Acculturation des CODIR / COMEX</option><option value="formations">Formations techniques</option><option value="expertise">Conseil d'experts</option><option value="accompagnement">Accompagnement à long terme</option></optgroup></select>
+    </div>
+    <div class="field">
+      <label for="home-message">Quel est votre besoin ?</label>
+      <textarea class="input input--area" id="home-message" name="message" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn--primary btn--submit" data-sending="Envoi en cours…">Discuter de votre projet</button>
+    <p class="form__legal">Vos données servent uniquement à répondre à votre demande. <a href="mentions-legales/index.html#s12">Politique de confidentialité</a>.</p>
+    <p class="form__ok" role="status" hidden>Merci, votre message est bien envoyé. Nous vous répondons rapidement.</p>
+    <p class="form__err" role="alert" hidden>Le message n'a pas pu être envoyé. Réessayez ou écrivez-nous à <a href="mailto:contact@fukuro-semantics.com">contact@fukuro-semantics.com</a>.</p>
+  </form>
+  </div>
 </section>
 
 </main>
-
-<!-- FOOTER (3 colonnes, version validée du canvas "Bas de page") -->
-<footer style="background:#FFFFFF;border-top:1px solid #E2E6ED">
-<div style="max-width:1240px;margin:0 auto;padding:56px 40px 32px;display:flex;flex-wrap:wrap;gap:40px 56px">
-<div style="flex:1.3 1 300px;min-width:0">
-<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;letter-spacing:.06em;text-transform:uppercase">[Marque]</p>
-<p style="margin:6px 0 0;font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;color:#5A6B88">Where data gains meaning, AI gains power.</p>
-</div>
-<nav aria-label="Pied de page" style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column">
-<p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#866400">Le site</p>
-<a href="#" style="color:#0A1424;text-decoration:none;font-size:15px;padding:6px 0">Révéler</a><a href="#" style="color:#0A1424;text-decoration:none;font-size:15px;padding:6px 0">Innover</a><a href="#" style="color:#0A1424;text-decoration:none;font-size:15px;padding:6px 0">Faire grandir</a><a href="#" style="color:#0A1424;text-decoration:none;font-size:15px;padding:6px 0">Comprendre</a><a href="#" style="color:#0A1424;text-decoration:none;font-size:15px;padding:6px 0">Insights</a><a href="#contact" style="color:#0A1424;text-decoration:none;font-size:15px;padding:6px 0">Contact</a>
-</nav>
-<div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column">
-<p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#866400">Retrouvez-nous sur</p>
-<a href="#" aria-label="LinkedIn" style="display:inline-flex;align-items:center;gap:12px;color:#0A1424;text-decoration:none;font-size:15px;padding:10px 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#866400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><line x1="8" y1="8" x2="8" y2="8.01"/><path d="M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>LinkedIn</a>
-<a href="#" aria-label="YouTube" style="display:inline-flex;align-items:center;gap:12px;color:#0A1424;text-decoration:none;font-size:15px;padding:10px 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#866400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg>YouTube</a>
-</div>
-</div>
-<div style="max-width:1240px;margin:0 auto;padding:0 40px 40px"><div style="border-top:1px solid #E2E6ED;padding-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;font-size:14px;color:#5A6B88">
-<span>©2026 e-Science Data Factory</span>
-<div style="display:flex;flex-wrap:wrap;gap:8px 24px"><a href="#" style="color:#5A6B88;text-decoration:none;padding:8px 0">Mentions légales</a><a href="#" style="color:#5A6B88;text-decoration:none;padding:8px 0">Politique de confidentialité</a></div></div></div>
+<footer class="site-footer">
+  <div class="wrap footer__in">
+    <div class="footer__brand">
+      <a class="lockup" href="index.html" aria-label="e-Science Data Factory devient Fukurō Semantics, retour à l'accueil">
+  <img class="lockup__old" src="img/esdf-logo.png" alt="" width="260" height="86">
+  <span class="lockup__mid" aria-hidden="true"><span class="lockup__word">Devient</span><svg class="lockup__line" viewBox="0 0 124 22"><circle cx="9" cy="11" r="6" fill="none" stroke="#22B9F4" stroke-width="2.5"/><line x1="17" y1="11" x2="104" y2="11" stroke="#22B9F4" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="113" cy="11" r="10" fill="#F45D22"/></svg></span>
+  <span class="logo logo--footer"><svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><line x1="22" y1="30" x2="70" y2="76" stroke="#22B9F4" stroke-width="7" stroke-linecap="round"/><line x1="78" y1="20" x2="70" y2="76" stroke="#22B9F4" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/><circle cx="22" cy="30" r="15" fill="#0A1424" stroke="#22B9F4" stroke-width="8"/><circle cx="70" cy="76" r="18" fill="#0A1424" stroke="#22B9F4" stroke-width="9"/><circle cx="78" cy="20" r="14" fill="#F45D22"/></svg><span class="logo__type"><span class="logo__word">FUKUR<span class="logo__o">Ō</span></span><svg class="logo__sub" viewBox="0 0 109.1 11.1" aria-hidden="true"><text x="0" y="10.1" textLength="109.1" lengthAdjust="spacing" font-family="Barlow Condensed" font-weight="400" font-size="14.5" fill="#A9B8CE">SEMANTICS</text></svg></span></span>
+</a>
+      <p class="footer__tag">Where data gains meaning, <span class="c-yellow">AI gains power.</span></p>
+    </div>
+    <nav class="footer__nav" aria-label="Pied de page">
+      <p class="footer__title">Le site</p>
+      <ul><li><a href="reveler/index.html">Révéler</a></li><li><a href="innover/index.html">Innover</a></li><li><a href="transmettre/index.html">Transmettre</a></li><li><a href="comprendre/index.html">Comprendre</a></li><li><a href="a-propos/index.html">À propos</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+    </nav>
+    <div class="footer__social">
+      <p class="footer__title">Retrouvez-nous sur</p>
+      <ul><li><a href="https://www.linkedin.com/company/e-science-data-factory/" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><line x1="8" y1="8" x2="8" y2="8.01"/><path d="M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg><span class="footer__sname">LinkedIn</span></a></li></ul>
+    </div>
+  </div>
+  <div class="wrap"><div class="footer__legal">
+    <span class="footer__copy">©2026 – Fukurō – Anciennement e-Science Data Factory</span>
+    <ul><li><a href="mentions-legales/index.html">Mentions légales</a></li><li><a href="mentions-legales/index.html#s12">Politique de confidentialité</a></li></ul>
+  </div></div>
 </footer>
-
 </div>
-
-<script>
-(function () {
-  var el = document.getElementById('cas-scroller');
-  function go(d) { if (el) el.scrollBy({ left: d * 384, behavior: 'smooth' }); }
-  document.getElementById('cas-prev').addEventListener('click', function () { go(-1); });
-  document.getElementById('cas-next').addEventListener('click', function () { go(1); });
-})();
-</script>
 </body>
 </html>
