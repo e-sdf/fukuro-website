@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://fukuro-semantics.com/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/reveler/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/reveler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/reveal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/reveler/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/innover/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/innover/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/innovate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/innover/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/transmettre/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/transmettre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/share/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/transmettre/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/comprendre/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/comprendre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/understand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/comprendre/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/a-propos/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/a-propos/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/mentions-legales/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/mentions-legales/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/mentions-legales/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/en/reveal/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/reveler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/reveal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/reveler/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/en/innovate/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/innover/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/innovate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/innover/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/en/share/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/transmettre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/share/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/transmettre/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/en/understand/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/comprendre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/understand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/comprendre/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/a-propos/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fukuro-semantics.com/en/legal-notice/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/mentions-legales/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/mentions-legales/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
