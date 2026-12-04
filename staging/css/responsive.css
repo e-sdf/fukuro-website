@@ -888,7 +888,6 @@ a.chip:hover { border-color: var(--c-blue); color: var(--c-blue); }
 @media (min-width: 900px) { .card--value { padding: 36px 32px 32px; } .card--value__top svg { width: 64px; height: 64px; } }
 
 /* Équipe : carrousel de fiches en mobile, onglets + fiche active en desktop (§ 5.7) */
-.tm__hint { margin: 0 0 24px; font-size: 15px; color: var(--c-text-3); }
 .tm-row { display: none; }
 .tm-panel { display: flex; flex-direction: column; background: var(--c-card); border-top: 8px solid var(--c); }
 .photo { position: relative; overflow: hidden; background: linear-gradient(135deg, #C9D4E4 0%, #7F8FA8 55%, #E3E8EF 100%); background-size: cover; background-position: center; }
@@ -921,7 +920,12 @@ a.chip:hover { border-color: var(--c-blue); color: var(--c-blue); }
   .tm-ph { flex: 0 0 320px; min-height: 320px; aspect-ratio: auto; }
   .tm-body { padding: 36px 44px; }
 }
-@media (min-width: 900px) and (max-width: 1099.98px) { .tm-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Onglets équipe sur 3 lignes : 3 personnes, puis 2, puis 2 */
+@media (min-width: 900px) {
+  .tm-row--322 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tm-row--322 .tm-tab { grid-column: span 3; }
+  .tm-row--322 .tm-tab:nth-child(-n+3) { grid-column: span 2; }
+}
 
 /* Fiches équipe : texte long (3-4 points de parcours) → photo + texte côte à côte
    Mobile : carrousel, petite photo à côté du nom puis le parcours ; desktop : 2 fiches par ligne, photo à gauche */
@@ -1118,8 +1122,6 @@ a.chip:hover { border-color: var(--c-blue); color: var(--c-blue); }
   .footer__legal ul { gap: 8px 24px; }
 }
 
-/* Équipe : la consigne « Cliquez sur une personne » ne concerne que les onglets (desktop) */
-@media (max-width: 899.98px) { .tm__hint { display: none; } }
 /* Équipe en mobile : fiche compacte (petite photo à côté du nom, parcours en dessous), hauteur propre à chaque fiche */
 @media (max-width: 899.98px) {
   .tm-panels.carousel { align-items: flex-start; }
