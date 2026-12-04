@@ -1,7 +1,7 @@
 /* ==========================================================================
    Fukurō — responsive.js (sans dépendance)
    1. Menu burger            5. Lecture progressive (accordéons, listes longues)
-   2. Sélecteur de langue    6. Équipe (onglets desktop)
+   2. Sélecteur de langue    6. Équipe (onglets desktop, « En savoir plus » mobile)
    3. Carrousels (points)    7. Formulaires (démo : pas d'envoi)
    4. Titres longs (§ 2.3)
    Tout le contenu reste lisible sans JavaScript.
@@ -209,6 +209,74 @@
     b.hidden = false;
     set(false);
     b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+  });
+
+  /* 6 quinquies. ÉQUIPE EN MOBILE : fiches de même hauteur (calée sur le 1er point de parcours
+     de la 1re fiche), bouton « En savoir plus » qui déroule le reste. Sans JS : tout est visible. */
+  $$('[data-team]').forEach(function (team) {
+    var car = team.querySelector('.tm-panels');
+    var panels = $$('.tm-panel', team);
+    if (!car || !panels.length) return;
+    var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var MORE = en ? 'Read more' : 'En savoir plus';
+    var LESS = en ? 'Show less' : 'Réduire';
+    var CHEV = '<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var items = panels.map(function (p, i) {
+      var list = p.querySelector('.parcours');
+      if (!list) return null;
+      if (!list.id) list.id = (p.id || 'tm-p-' + (i + 1)) + '-parcours';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tm-more';
+      b.setAttribute('aria-controls', list.id);
+      b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = '<span>' + MORE + '</span>' + CHEV;
+      list.insertAdjacentElement('afterend', b);
+      var item = { p: p, list: list, b: b, open: false };
+      b.addEventListener('click', function () {
+        item.open = !item.open;
+        apply(item);
+        if (!item.open) p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+      return item;
+    }).filter(Boolean);
+    var apply = function (it) {
+      var mobile = !DESKTOP.matches;
+      it.p.classList.toggle('is-clamped', mobile && !it.open);
+      it.b.setAttribute('aria-expanded', String(it.open));
+      it.b.querySelector('span').textContent = it.open ? LESS : MORE;
+    };
+    var layout = function () {
+      if (DESKTOP.matches) {
+        items.forEach(function (it) { it.p.classList.remove('is-clamped'); });
+        return;
+      }
+      /* Hauteur de référence : 1re fiche avec son seul 1er point de parcours (+ bouton + LinkedIn) */
+      var ref = items[0];
+      ref.p.classList.remove('is-clamped');
+      ref.b.hidden = false;
+      ref.p.classList.add('is-measuring');
+      /* + 40 px : le 1er point reste net, le début du 2e apparaît sous le fondu */
+      car.style.setProperty('--tm-h', Math.ceil(ref.p.getBoundingClientRect().height + 40) + 'px');
+      ref.p.classList.remove('is-measuring');
+      items.forEach(function (it) {
+        it.p.classList.add('is-clamped');
+        var cut = it.list.scrollHeight > it.list.clientHeight + 2;
+        it.list.classList.toggle('is-cut', cut);
+        it.b.hidden = !cut && !it.open;
+        apply(it);
+      });
+    };
+    var queued = false;
+    var later = function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; layout(); });
+    };
+    layout();
+    window.addEventListener('resize', later);
+    DESKTOP.addEventListener('change', later);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
   });
 
   /* 7. FORMULAIRES — envoi vers Google Apps Script (adresse dans l'attribut action, voir src/config.mjs)
