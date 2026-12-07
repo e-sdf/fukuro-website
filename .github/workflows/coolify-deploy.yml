@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  APP_UUID: "<the app's uuid, from its URL in Coolify: .../application/<uuid>>"
+  APP_UUID: "lj9rqg1zjhar9xkyjtf5cixd"
 
 jobs:
   deploy:
