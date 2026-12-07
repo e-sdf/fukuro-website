@@ -37,6 +37,6 @@ jobs:
         env:
           TOKEN: ${{ secrets.COOLIFY_DEPLOY_TOKEN }}
         run: |
-          curl -fsS --retry 5 --retry-all-errors --retry-delay 5 --max-time 30 \
+          curl -fsS -X POST --retry 5 --retry-all-errors --retry-delay 5 --max-time 30 \
             -H "Authorization: Bearer $TOKEN" \
             "http://10.66.0.1:8000/api/v1/deploy?uuid=$APP_UUID"
