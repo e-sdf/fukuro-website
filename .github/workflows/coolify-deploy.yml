@@ -1,0 +1,42 @@
+# Copy to .github/workflows/coolify-deploy.yml in an app repo, set APP_UUID.
+# Its secrets come from `make app-deploy REPO=owner/myapp` (ovh-paas repo).
+# On push to main: joins the VPN as the "deploy" peer, asks Coolify to deploy.
+name: coolify-deploy
+
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coolify-deploy
+  cancel-in-progress: false
+
+env:
+  APP_UUID: "<the app's uuid, from its URL in Coolify: .../application/<uuid>>"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Connect to the VPN
+        env:
+          WG_CONF: ${{ secrets.WG_DEPLOY_CONF }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq wireguard-tools >/dev/null
+          printf '%s\n' "$WG_CONF" | sudo tee /etc/wireguard/wg0.conf >/dev/null
+          sudo wg-quick up wg0
+
+      # Coolify builds and deploys on its side; this only starts it.
+      # Retries: apps share the deploy peer, two deploys at once can bump each other briefly.
+      - name: Deploy
+        env:
+          TOKEN: ${{ secrets.COOLIFY_DEPLOY_TOKEN }}
+        run: |
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 5 --max-time 30 \
+            -H "Authorization: Bearer $TOKEN" \
+            "http://10.66.0.1:8000/api/v1/deploy?uuid=$APP_UUID"
