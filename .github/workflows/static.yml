@@ -172,3 +172,35 @@ jobs:
             "bye" > /tmp/lftp.job
 
           lftp -f /tmp/lftp.job
+
+  # Ungated on purpose: it must fire BEFORE the approval gate, to tell
+  # the reviewer there is something to validate.
+  notify-pending:
+    needs: [pages, promote]
+    if: >-
+      always()
+      && needs.pages.result == 'success'
+      && (needs.promote.result == 'success' || needs.promote.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Google Chat - deploy awaiting validation
+        env:
+          CHAT_WEBHOOK: ${{ secrets.GCHAT_WEBHOOK }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SUBJECT: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CHAT_WEBHOOK:-}" ]; then
+            echo "GCHAT_WEBHOOK is not set - skipping the notification."
+            exit 0
+          fi
+          TITLE=$(printf '%s' "${SUBJECT:-}" | head -n 1)
+          TEXT=$(printf '%s\n%s\n%s' \
+            "🚀 *Fukurō* — déploiement en attente de validation" \
+            "*${TITLE}*" \
+            "Valider ici : ${RUN_URL}")
+          jq -n --arg t "$TEXT" '{text: $t}' \
+            | curl -fsS -X POST -H 'Content-Type: application/json' -d @- "$CHAT_WEBHOOK"
