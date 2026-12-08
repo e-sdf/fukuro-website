@@ -188,7 +188,8 @@ jobs:
         env:
           CHAT_WEBHOOK: ${{ secrets.GCHAT_WEBHOOK }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          SUBJECT: ${{ github.event.head_commit.message }}
+          # head_commit is absent on workflow_dispatch; fall back to the SHA.
+          SUBJECT: ${{ github.event.head_commit.message || github.sha }}
         run: |
           set -euo pipefail
           # A webhook pasted with a trailing newline makes curl reject the URL.
