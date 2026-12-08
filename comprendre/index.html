@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ontologie, graphe de connaissances, GraphRAG | Fukurō</title>
+  <meta name="description" content="Architecture sémantique, ontologie, graphe de connaissances, GraphRAG, IA neuro-symbolique, principes FAIR : six notions clés expliquées simplement.">
+  <link rel="canonical" href="https://fukuro-semantics.com/comprendre/">
+  <link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/comprendre/">
+  <link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/understand/">
+  <link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/comprendre/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="application-name" content="Fukurō Semantics">
+  <meta name="apple-mobile-web-app-title" content="Fukurō">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fukurō Semantics">
+  <meta property="og:title" content="Ontologie, graphe de connaissances, GraphRAG | Fukurō">
+  <meta property="og:description" content="Architecture sémantique, ontologie, graphe de connaissances, GraphRAG, IA neuro-symbolique, principes FAIR : six notions clés expliquées simplement.">
+  <meta property="og:url" content="https://fukuro-semantics.com/comprendre/">
+  <meta property="og:image" content="https://fukuro-semantics.com/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fukurō Semantics : where data gains meaning, AI gains power.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ontologie, graphe de connaissances, GraphRAG | Fukurō">
+  <meta name="twitter:description" content="Architecture sémantique, ontologie, graphe de connaissances, GraphRAG, IA neuro-symbolique, principes FAIR : six notions clés expliquées simplement.">
+  <meta name="twitter:image" content="https://fukuro-semantics.com/img/og-image.png">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fukuro-semantics.com/#organization","name":"Fukurō Semantics","legalName":"e-Science Data Factory","alternateName":["Fukurō","e-Science Data Factory"],"url":"https://fukuro-semantics.com/","logo":"https://fukuro-semantics.com/img/icons/icon-512.png","image":"https://fukuro-semantics.com/img/og-image.png","email":"contact@fukuro-semantics.com","foundingDate":"2014","address":{"@type":"PostalAddress","streetAddress":"5 rue du Plan du Palais","postalCode":"34000","addressLocality":"Montpellier","addressCountry":"FR"},"sameAs":["https://www.linkedin.com/company/e-science-data-factory/"],"description":"Experts en ontologies, architectures sémantiques et IA neuro-symbolique, issus de la recherche européenne."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://fukuro-semantics.com/"},{"@type":"ListItem","position":2,"name":"Comprendre","item":"https://fukuro-semantics.com/comprendre/"}]},{"@type":"WebPage","@id":"https://fukuro-semantics.com/comprendre/","url":"https://fukuro-semantics.com/comprendre/","name":"Ontologie, graphe de connaissances, GraphRAG | Fukurō","description":"Architecture sémantique, ontologie, graphe de connaissances, GraphRAG, IA neuro-symbolique, principes FAIR : six notions clés expliquées simplement.","inLanguage":"fr-FR","isPartOf":{"@id":"https://fukuro-semantics.com/#website"},"about":{"@id":"https://fukuro-semantics.com/#organization"}}]}</script>
+  <meta name="theme-color" content="#0A1424">
+  <link rel="preload" href="../fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/fonts.css?v=20261204b">
+  <link rel="stylesheet" href="../css/tokens.css?v=20261204b">
+  <link rel="stylesheet" href="../css/responsive.css?v=20261204b">
+  <script src="../js/responsive.js?v=20261204b" defer></script>
+</head>
+<body class="page-comprendre">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div class="page">
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__in">
+    <a class="logo" href="../index.html" aria-label="Fukurō Semantics, retour à l'accueil">
+  <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><line x1="22" y1="30" x2="70" y2="76" stroke="#22B9F4" stroke-width="7" stroke-linecap="round"/><line x1="78" y1="20" x2="70" y2="76" stroke="#22B9F4" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/><circle cx="22" cy="30" r="15" fill="#0A1424" stroke="#22B9F4" stroke-width="8"/><circle cx="70" cy="76" r="18" fill="#0A1424" stroke="#22B9F4" stroke-width="9"/><circle cx="78" cy="20" r="14" fill="#F45D22"/></svg>
+  <span class="logo__type"><span class="logo__word">FUKUR<span class="logo__o">Ō</span></span><svg class="logo__sub" viewBox="0 0 109.1 11.1" aria-hidden="true"><text x="0" y="10.1" textLength="109.1" lengthAdjust="spacing" font-family="Barlow Condensed" font-weight="400" font-size="14.5" fill="#A9B8CE">SEMANTICS</text></svg></span>
+</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger data-label-open="Ouvrir le menu" data-label-close="Fermer le menu">
+      <span class="sr-only" data-burger-label>Ouvrir le menu</span><span class="burger__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Navigation principale">
+      <ul class="nav__list"><li><a class="nav__link" href="../reveler/index.html">Révéler</a></li><li><a class="nav__link" href="../innover/index.html">Innover</a></li><li><a class="nav__link" href="../transmettre/index.html">Transmettre</a></li><li><a class="nav__link" href="index.html" aria-current="page">Comprendre</a></li><li><a class="nav__link" href="../a-propos/index.html">À propos</a></li></ul>
+      <div class="lang-pills" role="group" aria-label="Langue du site">
+        <a class="lang-opt" href="#" lang="fr" hreflang="fr" aria-current="true"><svg class="flag" width="20" height="14" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>Français</a><a class="lang-opt" href="../en/understand/index.html" lang="en" hreflang="en"><svg class="flag" width="20" height="14" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>English</a>
+      </div>
+      <details class="lang-dd" data-lang-dd>
+        <summary aria-label="Langue du site : Français"><svg class="flag" width="20" height="14" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>FR<svg class="lang-dd__chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4C622" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="lang-dd__menu"><li><a class="lang-opt" href="#" lang="fr" hreflang="fr" aria-current="true"><svg class="flag" width="20" height="14" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>Français</a></li><li><a class="lang-opt" href="../en/understand/index.html" lang="en" hreflang="en"><svg class="flag" width="20" height="14" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>English</a></li></ul>
+      </details>
+      <a class="btn btn--primary btn--sm nav__cta" href="#contact">Discuter de votre projet</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="eyebrow eyebrow--blue eyebrow--bar">Comprendre</p>
+      <h1 class="h1">Les <span class="c-blue">concepts clés</span> qui révèlent vos <span class="c-orange">données</span>, expliqués simplement</h1>
+      <p class="lead hero__lead">Architecture sémantique, ontologie, graphe de connaissances, GraphRAG, IA neuro-symbolique, principes FAIR : six notions pour décider en connaissance de cause, et ce que cela implique pour vos équipes et IA.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#notions">Explorer les notions</a><a class="btn btn--ghost" href="#contenus">Découvrir nos partages de connaissance</a></div>
+      
+    </div>
+    <div class="hero__art"><svg viewBox="0 0 520 450" role="img" aria-label="Carte des six notions clés et de leurs liens : architecture sémantique, ontologie, graphe de connaissances, GraphRAG, IA neurosymbolique, principes FAIR"><g stroke="#2E4468" stroke-width="1.5" fill="none"><line x1="240" y1="150" x2="440" y2="110" stroke-dasharray="4 5"></line><line x1="300" y1="380" x2="240" y2="150" stroke-dasharray="4 5"></line></g><g stroke="#F45D22" stroke-width="3" stroke-linecap="round" fill="none"><line x1="80" y1="100" x2="240" y2="150"></line><line x1="240" y1="150" x2="130" y2="300"></line><line x1="130" y1="300" x2="380" y2="260"></line><line x1="380" y1="260" x2="440" y2="110"></line><line x1="300" y1="380" x2="130" y2="300"></line></g><a href="#arch"><circle cx="80" cy="100" r="28" fill="transparent"></circle><circle cx="80" cy="100" r="18" fill="#22B9F4"></circle><g font-family="'Work Sans',sans-serif" font-size="15" font-weight="600" fill="#F5F2EB" text-anchor="middle"><text x="80" y="58">Architecture</text><text x="80" y="76">sémantique</text></g></a><a href="#onto"><circle cx="240" cy="150" r="32" fill="transparent"></circle><circle cx="240" cy="150" r="22" fill="#22B9F4"></circle><g font-family="'Work Sans',sans-serif" font-size="15" font-weight="600" fill="#F5F2EB" text-anchor="middle"><text x="240" y="110">Ontologie</text></g></a><a href="#graphe"><circle cx="130" cy="300" r="28" fill="transparent"></circle><circle cx="130" cy="300" r="18" fill="#22B9F4"></circle><g font-family="'Work Sans',sans-serif" font-size="15" font-weight="600" fill="#F5F2EB" text-anchor="middle"><text x="130" y="340">Graphe de</text><text x="130" y="358">connaissances</text></g></a><a href="#graphrag"><circle cx="380" cy="260" r="30" fill="transparent"></circle><circle cx="380" cy="260" r="20" fill="#F45D22"></circle><g font-family="'Work Sans',sans-serif" font-size="15" font-weight="600" fill="#F5F2EB" text-anchor="middle"><text x="380" y="300">GraphRAG</text></g></a><a href="#neuro"><circle cx="440" cy="110" r="28" fill="transparent"></circle><circle cx="440" cy="110" r="18" fill="#F45D22"></circle><g font-family="'Work Sans',sans-serif" font-size="15" font-weight="600" fill="#F5F2EB" text-anchor="middle"><text x="440" y="58">IA</text><text x="440" y="76">neuro-symbolique</text></g></a><a href="#fair"><circle cx="300" cy="380" r="28" fill="transparent"></circle><circle cx="300" cy="380" r="18" fill="#F4C622"></circle><g font-family="'Work Sans',sans-serif" font-size="15" font-weight="600" fill="#F5F2EB" text-anchor="middle"><text x="300" y="424">Principes FAIR</text></g></a></svg></div>
+  </div>
+</section>
+
+<!-- Actualités -->
+<section class="section section--alt section--news" id="actualites">
+  <div class="wrap">
+    <div class="section-head">
+  <p class="eyebrow eyebrow--yellow">Actualités</p>
+  <h2 class="h2">Nos dernières actualités</h2>
+  
+</div>
+    <div class="carousel carousel--3" role="region" aria-roledescription="carrousel" aria-label="Nos dernières actualités" tabindex="0" data-carousel>
+<article class="card card--news is-orange">
+      <div class="card__meta"><p class="card__label">Événement</p><p class="card__date">19 novembre 2026</p></div>
+      <h3 class="h3">Nous étions à Connected Data London</h3>
+      <p class="card__text">Nous participions à la plus grande conférence mondiale sur les artefacts sémantiques, à Londres.</p>
+      <a class="card__link lnk" href="https://lnkd.in/p/eKRz7b49" target="_blank" rel="noopener">Découvrir notre retour →</a>
+    </article><article class="card card--news is-white">
+      <div class="card__meta"><p class="card__label">Vidéo</p><p class="card__date">Septembre 2026</p></div>
+      <h3 class="h3">Découvrir le MVP LUMIS</h3>
+      <p class="card__text">Lors de cet IPL, nous avons présenté l'avancement du développement de LUMIS, en amont du lancement du Beta Test Program.</p>
+      <a class="card__link lnk" href="https://www.youtube.com/watch?v=Q7ziEtztQlE" target="_blank" rel="noopener">Regarder la vidéo →</a>
+    </article><article class="card card--news is-blue">
+      <div class="card__meta"><p class="card__label">Podcast</p><p class="card__date">20 juillet 2026</p></div>
+      <h3 class="h3">Yann Le Franc, invité de Knowledge Graph Insights</h3>
+      <p class="card__text">Des silos sémantiques à une pratique partagée de l'ontologie.</p>
+      <a class="card__link lnk" href="https://knowledgegraphinsights.com/yann-le-franc/" target="_blank" rel="noopener">Écouter l'épisode →</a>
+    </article>
+</div>
+  </div>
+</section>
+
+<!-- Les 6 notions, par thème -->
+<section class="section section--theme section--top">
+  <div class="wrap">
+    <div id="notions"><div class="section-head">
+  <p class="eyebrow eyebrow--blue">Les 6 notions clés</p>
+  <h2 class="h2">Six notions pour comprendre ce qui change pour vous et votre data</h2>
+  <p class="lead">Architecture sémantique, ontologie, graphe de connaissances, GraphRAG, IA neuro-symbolique, principes FAIR : découvrez-les en pratique, comment cela fonctionne, et surtout ce que cela vous apporte.</p>
+</div></div>
+    <p class="theme-head is-blue">Thème 1 · Donner du sens aux données</p>
+    <article class="notion is-blue" id="arch">
+  <div class="notion__head">
+    <p class="notion__num">01</p>
+    <h3 class="notion__title">Architecture sémantique</h3>
+    <p class="notion__def">Une organisation de vos données qui décrit leur sens, et pas seulement leur format, pour que des systèmes différents se comprennent.</p>
+    
+  </div>
+  <div class="notion__body">
+    <div><h4 class="label">En pratique</h4><p class="muted">Dans votre ERP, votre CRM et vos fichiers, « client » ou « lot » ne désignent pas toujours la même chose. Une architecture sémantique ajoute, au-dessus de vos systèmes, une couche commune qui décrit ces concepts et les relie, sans remplacer vos outils. Elle repose sur des standards ouverts du web sémantique (RDF, OWL, SPARQL).</p></div>
+    <details class="more">
+  <summary class="more__btn"><span class="more__closed">Lire la suite</span><span class="more__open">Réduire</span><svg class="more__arr" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <div class="more__body">
+      <div class="change"><h4 class="label">Ce que cela change pour vous</h4><p class="change__lead">Vous interrogez vos données comme un ensemble cohérent, sans tout migrer.</p><ul class="arrows"><li>Intégrer vos sources sans les déplacer ni les refondre</li><li>Brancher chaque nouvel outil ou agent IA sur la même couche, au lieu de relancer un projet d'intégration</li><li>Rester maître de vos données grâce à des standards ouverts, sans enfermement chez un éditeur</li></ul></div>
+      
+      <div><h4 class="label">Notions liées</h4><div class="chips"><a class="chip" href="#onto">Ontologie</a><a class="chip" href="#graphe">Graphe de connaissances</a><a class="chip" href="#fair">Principes FAIR</a></div></div>
+      <div><h4 class="label">Pour aller plus loin</h4><ul class="further"><li><span class="further__type">Podcast</span><a class="lnk" href="https://knowledgegraphinsights.com/yann-le-franc/" target="_blank" rel="noopener">Yann Le Franc : From Semantic Silos to Shared Ontology Practice · Knowledge Graph Insights, épisode 54 →</a></li></ul></div>
+      <p><a class="crosslink" href="../reveler/index.html#checkup">Révéler : le check-up sémantique →</a></p></div>
+</details>
+  </div>
+</article><article class="notion is-blue" id="onto">
+  <div class="notion__head">
+    <p class="notion__num">02</p>
+    <h3 class="notion__title">Ontologie</h3>
+    <p class="notion__def">Le vocabulaire partagé de votre métier : les concepts, leurs propriétés et leurs relations, décrits pour que humains et machines les interprètent de la même façon.</p>
+    
+  </div>
+  <div class="notion__body">
+    <div><h4 class="label">En pratique</h4><p class="muted">Une ontologie dit, par exemple, qu'un lot est fourni par un fournisseur, qu'il est composé de composants et qu'il est intégré dans un produit. Ce n'est pas un schéma de base de données figé : c'est un modèle de connaissances que l'on fait évoluer avec votre métier.</p></div>
+    <details class="more">
+  <summary class="more__btn"><span class="more__closed">Lire la suite</span><span class="more__open">Réduire</span><svg class="more__arr" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <div class="more__body">
+      <div class="change"><h4 class="label">Ce que cela change pour vous</h4><p class="change__lead">Vos équipes et vos systèmes parlent enfin le même langage.</p><ul class="arrows"><li>Donner à l'IA un contexte métier explicite, au lieu de la laisser deviner</li><li>Réduire les malentendus entre équipes, services et outils</li><li>Réutiliser le même modèle d'un projet à l'autre</li></ul></div>
+      <p class="note"><b>À ne pas confondre :</b> Un glossaire ou un catalogue de données décrit les termes en texte libre. Une ontologie est formelle : une machine peut la lire et en tirer des conséquences.</p>
+      <div><h4 class="label">Notions liées</h4><div class="chips"><a class="chip" href="#graphe">Graphe de connaissances</a><a class="chip" href="#arch">Architecture sémantique</a><a class="chip" href="#fair">Principes FAIR</a></div></div>
+      <div><h4 class="label">Pour aller plus loin</h4><ul class="further"><li><span class="further__type">Podcast</span><a class="lnk" href="https://knowledgegraphinsights.com/yann-le-franc/" target="_blank" rel="noopener">Yann Le Franc : From Semantic Silos to Shared Ontology Practice · Knowledge Graph Insights, épisode 54 →</a></li><li><span class="further__type">Publication</span><a class="lnk" href="https://zenodo.org/records/6675295" target="_blank" rel="noopener">D2.8 FAIR Semantics Recommendations, 3ᵉ itération · projet FAIRsFAIR →</a></li></ul></div>
+      <p><a class="crosslink" href="../transmettre/index.html#formations">Transmettre : formation « Développer une ontologie de A à Z » →</a></p></div>
+</details>
+  </div>
+</article><article class="notion is-blue" id="graphe">
+  <div class="notion__head">
+    <p class="notion__num">03</p>
+    <h3 class="notion__title">Graphe de connaissances</h3>
+    <p class="notion__def">Un réseau qui relie vos données par leurs relations : des entités (clients, produits, lots…) et les liens qui les unissent.</p>
+    
+  </div>
+  <div class="notion__body">
+    <div><h4 class="label">En pratique</h4><p class="muted">Si l'ontologie est le plan, le graphe est la ville construite dessus : vos données réelles, reliées selon ce modèle. Une question comme « Quels lots du fournisseur X sont intégrés dans les produits livrés au client Y ? » revient alors à suivre des liens, plutôt qu'à croiser des tableaux à la main.</p></div>
+    <details class="more">
+  <summary class="more__btn"><span class="more__closed">Lire la suite</span><span class="more__open">Réduire</span><svg class="more__arr" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <div class="more__body">
+      <div class="change"><h4 class="label">Ce que cela change pour vous</h4><p class="change__lead">Des réponses qui croisent plusieurs sources, avec le chemin pour les vérifier.</p><ul class="arrows"><li>Faire apparaître des liens invisibles dans des tableaux séparés</li><li>Enrichir le graphe au fil de l'eau, sans repartir de zéro</li><li>Servir à la fois vos équipes (recherche, analyse) et vos outils d'IA</li></ul></div>
+      
+      <div><h4 class="label">Notions liées</h4><div class="chips"><a class="chip" href="#onto">Ontologie</a><a class="chip" href="#graphrag">GraphRAG</a><a class="chip" href="#arch">Architecture sémantique</a></div></div>
+      <div><h4 class="label">Pour aller plus loin</h4><ul class="further"><li><span class="further__type">Vidéo</span><a class="lnk" href="https://www.youtube.com/watch?v=ThhNppltK5I" target="_blank" rel="noopener">Votre IA se perd dans vos données ? Dotez-la de graphes de connaissance ! · Cultive ta Data 2025 →</a></li></ul></div>
+      <p><a class="crosslink" href="../reveler/index.html#etapes">Révéler : du check-up au déploiement →</a></p></div>
+</details>
+  </div>
+</article>
+  </div>
+</section><section class="section section--theme section--alt">
+  <div class="wrap">
+    
+    <p class="theme-head is-orange">Thème 2 · Faire raisonner l'IA</p>
+    <article class="notion is-orange" id="graphrag">
+  <div class="notion__head">
+    <p class="notion__num">04</p>
+    <h3 class="notion__title">GraphRAG</h3>
+    <p class="notion__def">Une façon de faire répondre une IA générative à partir d'un graphe de connaissances, plutôt qu'à partir de simples extraits de documents.</p>
+    
+  </div>
+  <div class="notion__body">
+    <div><h4 class="label">En pratique</h4><p class="muted">Un RAG classique retrouve les passages les plus proches de la question. GraphRAG suit en plus les relations du graphe : il peut relier un contrat, un fournisseur et un incident même s'ils ne sont jamais cités dans le même document.</p></div>
+    <details class="more">
+  <summary class="more__btn"><span class="more__closed">Lire la suite</span><span class="more__open">Réduire</span><svg class="more__arr" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <div class="more__body">
+      <div class="change"><h4 class="label">Ce que cela change pour vous</h4><p class="change__lead">Des réponses plus complètes sur les questions qui demandent de croiser plusieurs éléments, et vérifiables.</p><ul class="arrows"><li>Montrer quelles données et quelles relations ont servi à construire la réponse</li><li>Réduire le risque de réponses inventées (hallucinations)</li><li>Traiter des questions que la recherche documentaire seule ne résout pas</li></ul></div>
+      <p class="note"><b>À savoir :</b> Le gain dépend de la qualité du graphe et de l'ontologie qui le structure. Sans ce socle, GraphRAG ne fait pas de miracle.</p>
+      <div><h4 class="label">Notions liées</h4><div class="chips"><a class="chip" href="#graphe">Graphe de connaissances</a><a class="chip" href="#neuro">IA neurosymbolique</a><a class="chip" href="#onto">Ontologie</a></div></div>
+      <div><h4 class="label">Pour aller plus loin</h4><ul class="further"><li><span class="further__type">Vidéo</span><a class="lnk" href="https://www.youtube.com/watch?v=ThhNppltK5I" target="_blank" rel="noopener">Votre IA se perd dans vos données ? Dotez-la de graphes de connaissance ! · Cultive ta Data 2025 →</a></li></ul></div>
+      <p><a class="crosslink" href="../reveler/index.html#poc">Révéler : cadrer un proof of concept →</a></p></div>
+</details>
+  </div>
+</article><article class="notion is-orange" id="neuro">
+  <div class="notion__head">
+    <p class="notion__num">05</p>
+    <h3 class="notion__title">IA neurosymbolique</h3>
+    <p class="notion__def">L'association d'un modèle de langage, qui apprend à partir de textes, et de connaissances explicites (règles, ontologies, graphes) que l'on peut lire et contrôler.</p>
+    
+  </div>
+  <div class="notion__body">
+    <div><h4 class="label">En pratique</h4><p class="muted">Le modèle de langage apporte la souplesse : comprendre une question en langage naturel, rédiger une réponse. Le volet symbolique apporte la rigueur : des faits et des règles métier écrits noir sur blanc. Ensemble, ils donnent une IA qui s'exprime comme un LLM mais raisonne à partir de connaissances que vous maîtrisez.</p></div>
+    <details class="more">
+  <summary class="more__btn"><span class="more__closed">Lire la suite</span><span class="more__open">Réduire</span><svg class="more__arr" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <div class="more__body">
+      <div class="change"><h4 class="label">Ce que cela change pour vous</h4><p class="change__lead">Une IA dont on peut expliquer et auditer les réponses.</p><ul class="arrows"><li>Appliquer vos règles métier de façon fiable, et pas seulement probable</li><li>Répondre aux exigences d'explicabilité des environnements réglementés ou critiques</li><li>Garder la connaissance comme un actif à vous, quel que soit le modèle de langage choisi</li></ul></div>
+      
+      <div><h4 class="label">Notions liées</h4><div class="chips"><a class="chip" href="#graphrag">GraphRAG</a><a class="chip" href="#onto">Ontologie</a><a class="chip" href="#graphe">Graphe de connaissances</a></div></div>
+      <div><h4 class="label">Pour aller plus loin</h4><ul class="further"><li><span class="further__type">Podcast</span><a class="lnk" href="https://knowledgegraphinsights.com/yann-le-franc/" target="_blank" rel="noopener">Yann Le Franc : From Semantic Silos to Shared Ontology Practice · Knowledge Graph Insights, épisode 54 →</a></li></ul></div>
+      <p><a class="crosslink" href="../innover/index.html#implementation">Innover : de la recherche à la production →</a></p></div>
+</details>
+  </div>
+</article>
+  </div>
+</section><section class="section section--theme section--top">
+  <div class="wrap">
+    
+    <p class="theme-head is-yellow">Thème 3 · Rendre les données réutilisables</p>
+    <article class="notion is-yellow" id="fair">
+  <div class="notion__head">
+    <p class="notion__num">06</p>
+    <h3 class="notion__title">Principes FAIR</h3>
+    <p class="notion__def">Quatre principes (faciles à trouver, accessibles, interopérables, réutilisables) pour que vos données et leurs descriptions servent au-delà de leur projet d'origine.</p>
+    <div class="fair"><span><b>F</b>Findable</span><span><b>A</b>Accessible</span><span><b>I</b>Interoperable</span><span><b>R</b>Reusable</span></div>
+  </div>
+  <div class="notion__body">
+    <div><h4 class="label">En pratique</h4><p class="muted">Formulés en 2016 par la communauté scientifique, ils sont devenus une référence en Europe. Ils s'appliquent aussi aux artefacts sémantiques eux-mêmes : vocabulaires et ontologies doivent être documentés, identifiables et réutilisables.</p></div>
+    <details class="more">
+  <summary class="more__btn"><span class="more__closed">Lire la suite</span><span class="more__open">Réduire</span><svg class="more__arr" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <div class="more__body">
+      <div class="change"><h4 class="label">Ce que cela change pour vous</h4><p class="change__lead">Des données prêtes à être réutilisées, par vos équipes comme par l'IA.</p><ul class="arrows"><li>Moins de doublons et de ressaisies entre projets</li><li>Des données et des modèles documentés, donc transmissibles</li><li>Un alignement plus simple avec les exigences des programmes de financement européens</li></ul></div>
+      
+      <div><h4 class="label">Notions liées</h4><div class="chips"><a class="chip" href="#onto">Ontologie</a><a class="chip" href="#arch">Architecture sémantique</a><a class="chip" href="#graphe">Graphe de connaissances</a></div></div>
+      <div><h4 class="label">Pour aller plus loin</h4><ul class="further"><li><span class="further__type">Publication</span><a class="lnk" href="https://zenodo.org/records/6675295" target="_blank" rel="noopener">D2.8 FAIR Semantics Recommendations, 3ᵉ itération · projet FAIRsFAIR →</a></li></ul></div>
+      <p><a class="crosslink" href="../innover/index.html#projets">Innover : les projets européens LUMEN et GRAPHIA →</a></p></div>
+</details>
+  </div>
+</article>
+  </div>
+</section>
+
+<!-- Contenus -->
+<section class="section section--alt" id="contenus">
+  <div class="wrap">
+    <div class="section-head">
+  <p class="eyebrow eyebrow--blue">Pour aller plus loin</p>
+  <h2 class="h2">Vidéos, podcasts, publications : nous partagerons régulièrement</h2>
+  <p class="lead">Retrouvez les contenus où nous expliquons, illustrons et discutons de ces concepts et de leurs implémentations en entreprise.</p>
+</div>
+    <div class="carousel carousel--2 carousel--bento" role="region" aria-roledescription="carrousel" aria-label="Vidéos, podcasts, publications : nous partagerons régulièrement" tabindex="0" data-carousel>
+<article class="card card--content is-blue">
+      <div class="card__meta"><p class="card__label"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Podcast · À la une</p><p class="card__date">20 juillet 2026</p></div>
+      <h3 class="h3">Yann Le Franc : des silos sémantiques à une pratique partagée de l'ontologie</h3>
+      <p class="card__text">Épisode 54 de Knowledge Graph Insights. De son parcours en neurosciences computationnelles à l'ancrage des LLM dans des graphes de connaissances, et au projet LUMEN, découvrez le parcours de Yann Le Franc.</p>
+      <div class="tags-sm"><span>Ontologie</span><span>Graphe de connaissances</span><span>IA neurosymbolique</span></div>
+      <a class="card__link lnk" href="https://knowledgegraphinsights.com/yann-le-franc/" target="_blank" rel="noopener">Accéder au contenu →</a>
+    </article><article class="card card--content is-yellow">
+      <div class="card__meta"><p class="card__label"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Vidéo</p><p class="card__date">12 août 2025</p></div>
+      <h3 class="h3">Votre IA se perd dans vos données ? Dotez-la de graphes de connaissance !</h3>
+      <p class="card__text">Conférence Cultive ta Data 2025, avec Datasulting : découvrez les limites du RAG classique, en comparaison d'un GraphRAG appuyé sur une ontologie.</p>
+      <div class="tags-sm"><span>GraphRAG</span><span>Graphe de connaissances</span><span>Ontologie</span></div>
+      <a class="card__link lnk" href="https://www.youtube.com/watch?v=ThhNppltK5I" target="_blank" rel="noopener">Accéder au contenu →</a>
+    </article><article class="card card--content is-yellow">
+      <div class="card__meta"><p class="card__label"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Vidéo</p><p class="card__date">30 septembre 2026</p></div>
+      <h3 class="h3">EUDAT : des services et des outils au sein de la fédération EOSC</h3>
+      <p class="card__text">Découvrez les principaux services proposés par EUDAT, son intégration dans l'écosystème EOSC et ses bénéfices pour les infrastructures de recherche.</p>
+      <div class="tags-sm"><span>Open Science</span><span>FAIR</span><span>Infrastructures</span></div>
+      <a class="card__link lnk" href="https://www.canal-u.tv/chaines/eosc-fr/webinaire-eudat-des-services-et-des-outils-au-sein-de-la-federation-eosc" target="_blank" rel="noopener">Accéder au contenu →</a>
+    </article><article class="card card--content is-yellow">
+      <div class="card__meta"><p class="card__label"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Vidéo</p><p class="card__date">15 septembre 2026</p></div>
+      <h3 class="h3">Building LUMIS: vision and early capabilities</h3>
+      <p class="card__text">Découvrez LUMIS : la plateforme collaborative pour concevoir, publier et maintenir vos artefacts sémantiques, FAIR by design. LUMIS est développé dans le cadre du projet européen LUMEN.</p>
+      <div class="tags-sm"><span>Ontologie</span><span>LUMIS</span><span>FAIR</span></div>
+      <a class="card__link lnk" href="https://www.youtube.com/watch?v=Q7ziEtztQlE" target="_blank" rel="noopener">Accéder au contenu →</a>
+    </article>
+</div>
+    <div class="pubs">
+      <h3 class="label">Parmi nos autres publications</h3>
+      <ul class="pubs__list">
+        <li><span class="pubs__date">Avril 2026</span><span class="pubs__type">Podcast</span><a class="lnk" href="https://shows.acast.com/inside-eosc/episodes/yann-le-franc" target="_blank" rel="noopener">Inside EOSC →</a><span class="pubs__tags">EOSC · Projets européens · FAIR · Open Science</span></li><li><span class="pubs__date">Octobre 2024</span><span class="pubs__type">Article</span><a class="lnk" href="https://www.insmi.cnrs.fr/en/cnrsinfo/lumen-project-scientific-data-platforms" target="_blank" rel="noopener">Lumen project: scientific data platforms →</a><span class="pubs__tags">Projets européens · FAIR · Data Mesh</span></li><li><span class="pubs__date">Février 2022</span><span class="pubs__type">Publication</span><a class="lnk" href="https://zenodo.org/records/6675295" target="_blank" rel="noopener">D2.8 FAIR Semantics Recommendations, 3ᵉ itération · projet FAIRsFAIR →</a><span class="pubs__tags">FAIR · Ontologie</span></li><li><span class="pubs__date">Mars 2021</span><span class="pubs__type">Article</span><a class="lnk" href="https://fr.slideshare.net/slideshow/building-federated-fair-data-spaces-yann-le-franc-eoscpillar/244287218" target="_blank" rel="noopener">Building Federated FAIR Data Spaces →</a><span class="pubs__tags">FAIR · Architecture · Métadonnées</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact contact--light" id="contact">
+  <div class="wrap contact__in">
+    <div class="contact__text">
+      <h2 class="h2 h2--cta">Un terme vous échappe ? Parlons de votre contexte</h2>
+      <p class="contact__lead">Un premier échange suffit pour relier ces notions à vos données, vos équipes et vos projets d'IA.</p>
+    </div>
+    <form action="https://script.google.com/macros/s/AKfycbzZhor9d9B63XPqz76aMjIA6tfovGJcFTlFtifvAwdz4_wv3tqso66kJDS-Zgn1b32dsw/exec" method="post" class="form" id="form-comprendre" data-form-type="contact" novalidate data-form>
+    <input type="hidden" name="form_type" value="contact"><input type="hidden" name="lang" value="fr"><input type="hidden" name="page" value="comprendre">
+    <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="form__row"><div class="field">
+      <label for="comprendre-lastname">Nom</label>
+      <input class="input" id="comprendre-lastname" name="lastname" type="text" autocomplete="family-name">
+    </div><div class="field">
+      <label for="comprendre-firstname">Prénom</label>
+      <input class="input" id="comprendre-firstname" name="firstname" type="text" autocomplete="given-name">
+    </div></div>
+    <div class="field">
+      <label for="comprendre-email">E-mail professionnel <span class="req" aria-hidden="true">*</span></label>
+      <input class="input" id="comprendre-email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="comprendre-company">Entreprise</label>
+      <input class="input" id="comprendre-company" name="company" type="text" autocomplete="organization">
+    </div>
+    <div class="field">
+      <label for="comprendre-role">Poste</label>
+      <input class="input" id="comprendre-role" name="role" type="text" autocomplete="organization-title">
+    </div>
+    <div class="field">
+      <label for="comprendre-offer">Offre</label>
+      <select class="sel" id="comprendre-offer" name="offer"><option value="">Choisir une offre</option><optgroup label="Révéler"><option value="checkup">Check-up sémantique</option><option value="poc">Proof of Concept</option><option value="artefacts">Développement d'artefacts sémantiques</option><option value="deploiement">Déploiement</option></optgroup><optgroup label="Innover"><option value="collab-eu">Collaboration sur un projet européen</option><option value="implementation">Implémentation d'innovation en entreprise</option></optgroup><optgroup label="Transmettre"><option value="codir">Acculturation des CODIR / COMEX</option><option value="formations">Formations techniques</option><option value="expertise">Conseil d'experts</option><option value="accompagnement">Accompagnement à long terme</option></optgroup></select>
+    </div>
+    <div class="field">
+      <label for="comprendre-message">Quel est votre besoin ?</label>
+      <textarea class="input input--area" id="comprendre-message" name="message" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn--primary btn--submit" data-sending="Envoi en cours…">Discuter de votre projet</button>
+    <p class="form__legal">Vos données servent uniquement à répondre à votre demande. <a href="../mentions-legales/index.html#s12">Politique de confidentialité</a>.</p>
+    <p class="form__ok" role="status" hidden>Merci, votre message est bien envoyé. Nous vous répondons rapidement.</p>
+    <p class="form__err" role="alert" hidden>Le message n'a pas pu être envoyé. Réessayez ou écrivez-nous à <a href="mailto:contact@fukuro-semantics.com">contact@fukuro-semantics.com</a>.</p>
+  </form>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer__in">
+    <div class="footer__brand">
+      <a class="lockup" href="../index.html" aria-label="e-Science Data Factory devient Fukurō Semantics, retour à l'accueil">
+  <img class="lockup__old" src="../img/esdf-logo.png" alt="" width="260" height="86">
+  <span class="lockup__mid" aria-hidden="true"><span class="lockup__word">Devient</span><svg class="lockup__line" viewBox="0 0 124 22"><circle cx="9" cy="11" r="6" fill="none" stroke="#22B9F4" stroke-width="2.5"/><line x1="17" y1="11" x2="104" y2="11" stroke="#22B9F4" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="113" cy="11" r="10" fill="#F45D22"/></svg></span>
+  <span class="logo logo--footer"><svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><line x1="22" y1="30" x2="70" y2="76" stroke="#22B9F4" stroke-width="7" stroke-linecap="round"/><line x1="78" y1="20" x2="70" y2="76" stroke="#22B9F4" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/><circle cx="22" cy="30" r="15" fill="#0A1424" stroke="#22B9F4" stroke-width="8"/><circle cx="70" cy="76" r="18" fill="#0A1424" stroke="#22B9F4" stroke-width="9"/><circle cx="78" cy="20" r="14" fill="#F45D22"/></svg><span class="logo__type"><span class="logo__word">FUKUR<span class="logo__o">Ō</span></span><svg class="logo__sub" viewBox="0 0 109.1 11.1" aria-hidden="true"><text x="0" y="10.1" textLength="109.1" lengthAdjust="spacing" font-family="Barlow Condensed" font-weight="400" font-size="14.5" fill="#A9B8CE">SEMANTICS</text></svg></span></span>
+</a>
+      <p class="footer__tag">Where data gains meaning, <span class="c-yellow">AI gains power.</span></p>
+    </div>
+    <nav class="footer__nav" aria-label="Pied de page">
+      <p class="footer__title">Le site</p>
+      <ul><li><a href="../reveler/index.html">Révéler</a></li><li><a href="../innover/index.html">Innover</a></li><li><a href="../transmettre/index.html">Transmettre</a></li><li><a href="index.html">Comprendre</a></li><li><a href="../a-propos/index.html">À propos</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+    </nav>
+    <div class="footer__social">
+      <p class="footer__title">Retrouvez-nous sur</p>
+      <ul><li><a href="https://www.linkedin.com/company/e-science-data-factory/" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><line x1="8" y1="8" x2="8" y2="8.01"/><path d="M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg><span class="footer__sname">LinkedIn</span></a></li></ul>
+    </div>
+  </div>
+  <div class="wrap"><div class="footer__legal">
+    <span class="footer__copy">©2026 – Fukurō Semantics – Anciennement e-Science Data Factory</span>
+    <ul><li><a href="../mentions-legales/index.html">Mentions légales</a></li><li><a href="../mentions-legales/index.html#s12">Politique de confidentialité</a></li></ul>
+  </div></div>
+</footer>
+</div>
+</body>
+</html>
