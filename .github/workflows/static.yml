@@ -202,12 +202,22 @@ jobs:
             "🚀 *Fukurō* — déploiement en attente de validation" \
             "*${TITLE}*" \
             "Valider ici : ${RUN_URL}")
-          HTTP=$(jq -n --arg t "$TEXT" '{text: $t}' \
-            | curl -sS -o /tmp/chat-response.json -w '%{http_code}' \
-                -X POST -H 'Content-Type: application/json' -d @- "$CHAT_WEBHOOK")
+          # Host and path are not credentials (the key/token live in the query
+          # string, which is never printed). They tell us what we are talking to.
+          echo "webhook host: $(printf '%s' "$CHAT_WEBHOOK" | sed -E 's#^(https?://)?([^/?]+).*#\2#')"
+          echo "webhook path: $(printf '%s' "$CHAT_WEBHOOK" | sed -E 's#^(https?://)?[^/?]+([^?]*).*#\2#')"
 
-          echo "Google Chat replied HTTP $HTTP"
-          # Shows which space actually received it: "spaces/<id>/messages/<id>".
-          jq -r '.name // .error.message // "no name in response"' /tmp/chat-response.json \
-            || cat /tmp/chat-response.json
+          OUT=$(jq -n --arg t "$TEXT" '{text: $t}' \
+            | curl -sS -o /tmp/chat-response.bin -w '%{http_code} %{content_type}' \
+                -X POST -H 'Content-Type: application/json' -d @- "$CHAT_WEBHOOK")
+          HTTP=${OUT%% *}
+
+          echo "Google Chat replied: $OUT"
+          # The created message's name shows which space received it.
+          if jq -e . /tmp/chat-response.bin >/dev/null 2>&1; then
+            jq -r '.name // .error.message // "JSON without a name field"' /tmp/chat-response.bin
+          else
+            echo "::warning::Response is not JSON - this endpoint is probably not a Chat webhook."
+            head -c 120 /tmp/chat-response.bin | strings | head -3
+          fi
           case "$HTTP" in 2*) ;; *) echo "::error::Google Chat rejected the message."; exit 1 ;; esac
