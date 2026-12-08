@@ -173,8 +173,6 @@ jobs:
 
           lftp -f /tmp/lftp.job
 
-  # Ungated on purpose: it must fire BEFORE the approval gate, to tell
-  # the reviewer there is something to validate.
   notify-pending:
     needs: [pages, promote]
     if: >-
