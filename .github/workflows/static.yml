@@ -246,9 +246,6 @@ jobs:
             exit 0
           fi
           TITLE=$(printf '%s' "${SUBJECT:-}" | head -n 1)
-          TEXT=$(printf '%s\n\n%s\n%s' \
-            "🎉 Le nouveau site est en ligne !" \
-            "✏️ *${TITLE}*" \
-            "🌐 ${SITE_URL}")
+          TEXT="🎉 Nouveau site en ligne : *${TITLE}* — ${SITE_URL}"
           jq -n --arg t "$TEXT" '{text: $t}' \
             | curl -fsS -X POST -H 'Content-Type: application/json' -d @- "$CHAT_WEBHOOK"
