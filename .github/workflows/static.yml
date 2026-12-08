@@ -193,7 +193,9 @@ jobs:
           SUBJECT: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
-          if [ -z "${CHAT_WEBHOOK:-}" ]; then
+          # A webhook pasted with a trailing newline makes curl reject the URL.
+          CHAT_WEBHOOK=$(printf '%s' "${CHAT_WEBHOOK:-}" | tr -d '[:space:]')
+          if [ -z "$CHAT_WEBHOOK" ]; then
             echo "GCHAT_WEBHOOK is not set - skipping the notification."
             exit 0
           fi
