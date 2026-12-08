@@ -189,6 +189,7 @@ jobs:
           CHAT_WEBHOOK: ${{ secrets.GCHAT_WEBHOOK }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           PREVIEW_URL: https://e-sdf.github.io/fukuro-website/staging/
+          GH_TOKEN: ${{ github.token }}
           # head_commit is absent on workflow_dispatch; fall back to the SHA.
           SUBJECT: ${{ github.event.head_commit.message || github.sha }}
         run: |
@@ -199,6 +200,16 @@ jobs:
             echo "GCHAT_WEBHOOK is not set - skipping the notification."
             exit 0
           fi
+          # Pushed again since this run started? The newer run cancels this one,
+          # so its message would only point at a dead link. Stay quiet.
+          TIP=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" \
+                  "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/commits/${GITHUB_REF_NAME}" \
+                2>/dev/null | jq -r '.sha // empty' || true)
+          if [ -n "$TIP" ] && [ "$TIP" != "$GITHUB_SHA" ]; then
+            echo "Superseded by ${TIP} - not notifying."
+            exit 0
+          fi
+
           TITLE=$(printf '%s' "${SUBJECT:-}" | head -n 1)
           TEXT=$(printf '%s\n\n%s\n\n%s\n%s' \
             "👋 Une nouvelle version du site est prête à être relue !" \
@@ -246,9 +257,6 @@ jobs:
             exit 0
           fi
           TITLE=$(printf '%s' "${SUBJECT:-}" | head -n 1)
-          TEXT=$(printf '%s\n\n%s\n%s' \
-            "🎉 Le nouveau site est en ligne !" \
-            "✏️ *${TITLE}*" \
-            "🌐 ${SITE_URL}")
+          TEXT="🎉 Nouveau site en ligne : *${TITLE}* — ${SITE_URL}"
           jq -n --arg t "$TEXT" '{text: $t}' \
             | curl -fsS -X POST -H 'Content-Type: application/json' -d @- "$CHAT_WEBHOOK"
