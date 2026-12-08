@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semantic check-up, PoC and custom ontologies | Fukurō</title>
+  <meta name="description" content="Data and semantic check-up, proof of concept, ontology development and deployment: make your data usable by your teams and your AI tools.">
+  <link rel="canonical" href="https://fukuro-semantics.com/en/reveal/">
+  <link rel="alternate" hreflang="fr" href="https://fukuro-semantics.com/reveler/">
+  <link rel="alternate" hreflang="en" href="https://fukuro-semantics.com/en/reveal/">
+  <link rel="alternate" hreflang="x-default" href="https://fukuro-semantics.com/reveler/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="application-name" content="Fukurō Semantics">
+  <meta name="apple-mobile-web-app-title" content="Fukurō">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fukurō Semantics">
+  <meta property="og:title" content="Semantic check-up, PoC and custom ontologies | Fukurō">
+  <meta property="og:description" content="Data and semantic check-up, proof of concept, ontology development and deployment: make your data usable by your teams and your AI tools.">
+  <meta property="og:url" content="https://fukuro-semantics.com/en/reveal/">
+  <meta property="og:image" content="https://fukuro-semantics.com/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fukurō Semantics: where data gains meaning, AI gains power.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Semantic check-up, PoC and custom ontologies | Fukurō">
+  <meta name="twitter:description" content="Data and semantic check-up, proof of concept, ontology development and deployment: make your data usable by your teams and your AI tools.">
+  <meta name="twitter:image" content="https://fukuro-semantics.com/img/og-image.png">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fukuro-semantics.com/#organization","name":"Fukurō Semantics","legalName":"e-Science Data Factory","alternateName":["Fukurō","e-Science Data Factory"],"url":"https://fukuro-semantics.com/","logo":"https://fukuro-semantics.com/img/icons/icon-512.png","image":"https://fukuro-semantics.com/img/og-image.png","email":"contact@fukuro-semantics.com","foundingDate":"2014","address":{"@type":"PostalAddress","streetAddress":"5 rue du Plan du Palais","postalCode":"34000","addressLocality":"Montpellier","addressCountry":"FR"},"sameAs":["https://www.linkedin.com/company/e-science-data-factory/"],"description":"Experts in ontologies, semantic architectures and neuro-symbolic AI, rooted in European research."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fukuro-semantics.com/en/"},{"@type":"ListItem","position":2,"name":"Reveal","item":"https://fukuro-semantics.com/en/reveal/"}]},{"@type":"WebPage","@id":"https://fukuro-semantics.com/en/reveal/","url":"https://fukuro-semantics.com/en/reveal/","name":"Semantic check-up, PoC and custom ontologies | Fukurō","description":"Data and semantic check-up, proof of concept, ontology development and deployment: make your data usable by your teams and your AI tools.","inLanguage":"en","isPartOf":{"@id":"https://fukuro-semantics.com/#website"},"about":{"@id":"https://fukuro-semantics.com/#organization"}}]}</script>
+  <meta name="theme-color" content="#0A1424">
+  <link rel="preload" href="../../fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/fonts.css?v=20261204b">
+  <link rel="stylesheet" href="../../css/tokens.css?v=20261204b">
+  <link rel="stylesheet" href="../../css/responsive.css?v=20261204b">
+  <script src="../../js/responsive.js?v=20261204b" defer></script>
+</head>
+<body class="page-reveler">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__in">
+    <a class="logo" href="../index.html" aria-label="Fukurō Semantics, back to home page">
+  <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><line x1="22" y1="30" x2="70" y2="76" stroke="#22B9F4" stroke-width="7" stroke-linecap="round"/><line x1="78" y1="20" x2="70" y2="76" stroke="#22B9F4" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/><circle cx="22" cy="30" r="15" fill="#0A1424" stroke="#22B9F4" stroke-width="8"/><circle cx="70" cy="76" r="18" fill="#0A1424" stroke="#22B9F4" stroke-width="9"/><circle cx="78" cy="20" r="14" fill="#F45D22"/></svg>
+  <span class="logo__type"><span class="logo__word">FUKUR<span class="logo__o">Ō</span></span><svg class="logo__sub" viewBox="0 0 109.1 11.1" aria-hidden="true"><text x="0" y="10.1" textLength="109.1" lengthAdjust="spacing" font-family="Barlow Condensed" font-weight="400" font-size="14.5" fill="#A9B8CE">SEMANTICS</text></svg></span>
+</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger data-label-open="Open menu" data-label-close="Close menu">
+      <span class="sr-only" data-burger-label>Open menu</span><span class="burger__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav__list"><li><a class="nav__link" href="index.html" aria-current="page">Reveal</a></li><li><a class="nav__link" href="../innovate/index.html">Innovate</a></li><li><a class="nav__link" href="../share/index.html">Share</a></li><li><a class="nav__link" href="../understand/index.html">Understand</a></li><li><a class="nav__link" href="../about/index.html">About</a></li></ul>
+      <div class="lang-pills" role="group" aria-label="Site language">
+        <a class="lang-opt" href="../../reveler/index.html" lang="fr" hreflang="fr"><svg class="flag" width="20" height="14" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>Français</a><a class="lang-opt" href="#" lang="en" hreflang="en" aria-current="true"><svg class="flag" width="20" height="14" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>English</a>
+      </div>
+      <details class="lang-dd" data-lang-dd>
+        <summary aria-label="Site language: English"><svg class="flag" width="20" height="14" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>EN<svg class="lang-dd__chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="#F4C622" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="lang-dd__menu"><li><a class="lang-opt" href="../../reveler/index.html" lang="fr" hreflang="fr"><svg class="flag" width="20" height="14" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>Français</a></li><li><a class="lang-opt" href="#" lang="en" hreflang="en" aria-current="true"><svg class="flag" width="20" height="14" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>English</a></li></ul>
+      </details>
+      <a class="btn btn--primary btn--sm nav__cta" href="#contact">Discuss your project</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="eyebrow eyebrow--blue eyebrow--bar">Reveal</p>
+      <h1 class="h1">Reveal the <span class="c-blue">meaning</span> of your data and make it <span class="c-orange">usable and reusable</span> by your teams and AI systems.</h1>
+      <p class="lead hero__lead">From the first assessment to a system in production, we support you step by step.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#contact">Discuss your project</a><a class="btn btn--ghost" href="#etapes">See the 4 steps</a></div>
+      
+    </div>
+    <div class="hero__art"><svg viewBox="0 0 520 440" role="img" aria-label="Staircase in four steps: check-up, proof of concept, semantic artefacts, deployment">
+<line x1="30" y1="400" x2="490" y2="400" stroke="#2E4468" stroke-width="1.5"></line>
+<g stroke="#2E4468" stroke-width="1.5" stroke-dasharray="4 5"><line x1="70" y1="360" x2="70" y2="400"></line><line x1="190" y1="270" x2="190" y2="400"></line><line x1="330" y1="170" x2="330" y2="400"></line><line x1="450" y1="170" x2="450" y2="400"></line></g>
+<g stroke="#F45D22" stroke-width="3" stroke-linecap="round" fill="none"><line x1="70" y1="360" x2="190" y2="270"></line><line x1="190" y1="270" x2="330" y2="170"></line><line x1="330" y1="170" x2="450" y2="170"></line></g>
+<circle cx="70" cy="360" r="14" fill="#22B9F4"></circle>
+<circle cx="190" cy="270" r="17" fill="#22B9F4"></circle>
+<circle cx="330" cy="170" r="20" fill="#22B9F4"></circle>
+<circle cx="450" cy="170" r="24" fill="#F45D22"></circle>
+<g font-family="'Work Sans',sans-serif" font-size="15" font-weight="700" fill="#0A1424" text-anchor="middle"><text x="70" y="365">1</text><text x="190" y="275">2</text><text x="330" y="175">3</text><text x="450" y="175">4</text></g>
+<g font-family="'Work Sans',sans-serif" font-size="15" font-weight="600" fill="#F5F2EB" text-anchor="middle"><text x="70" y="330">Check-up</text><text x="190" y="236">PoC</text><text x="330" y="136">Artefacts</text><text x="450" y="136">Deployment</text></g>
+
+</svg></div>
+  </div>
+</section>
+
+<!-- Les 4 étapes -->
+<section class="section section--alt" id="etapes">
+  <div class="wrap">
+    <div class="section-head">
+  <p class="eyebrow eyebrow--yellow">Our approach</p>
+  <h2 class="h2">A four-step approach, at your own pace</h2>
+  
+</div>
+    <div class="carousel carousel--4" role="region" aria-roledescription="carousel" aria-label="A four-step approach, at your own pace" tabindex="0" data-carousel>
+<a class="card card--top card--step is-blue" href="#checkup">
+      <span class="card--step__num">01</span>
+      <span class="card--step__title">Data and semantic check-up</span>
+      <span class="card--step__text">Know where you stand.</span>
+    </a><a class="card card--top card--step is-orange" href="#poc">
+      <span class="card--step__num">02</span>
+      <span class="card--step__title">Proof of concept</span>
+      <span class="card--step__text">Prove before you invest.</span>
+    </a><a class="card card--top card--step is-yellow" href="#artefacts">
+      <span class="card--step__num">03</span>
+      <span class="card--step__title">Semantic artefact development</span>
+      <span class="card--step__text">Structure your business knowledge.</span>
+    </a><a class="card card--top card--step is-white" href="#deploiement">
+      <span class="card--step__num">04</span>
+      <span class="card--step__title">Deployment</span>
+      <span class="card--step__text">Move from prototype to a system in production.</span>
+    </a>
+</div>
+    <p class="quote quote--block">You can start at any step. The check-up is the most <span class="c-yellow">common</span> starting point.</p>
+  </div>
+</section>
+
+<section class="section offer" id="checkup">
+  <div class="wrap offer__in">
+    <div class="offer__head">
+      <p class="big-num is-blue">01</p>
+      <h2 class="h2">Semantic check-up: know where you stand</h2>
+      <p class="pill">10 to 15 days</p>
+      <div class="offer__cta"><a class="btn btn--primary" href="#contact" data-offer="checkup">Plan a check-up</a></div>
+    </div>
+    <div class="offer__body">
+      <details class="m-acc" open data-m-open>
+  <summary class="m-acc__sum"><h3 class="label">Your situation</h3><span class="m-acc__chev" aria-hidden="true"></span></summary>
+  <div class="m-acc__body"><ul class="lines"><li>Limited visibility into how data is produced, shared and used</li><li>Scattered, heterogeneous data that is hard to reuse</li><li>A need to assess the maturity of your data governance before starting AI projects</li></ul></div>
+</details><details class="m-acc" open>
+  <summary class="m-acc__sum"><h3 class="label">What we do</h3><span class="m-acc__chev" aria-hidden="true"></span></summary>
+  <div class="m-acc__body"><p class="muted">Interviews with business stakeholders, technical teams and decision-makers. Analysis of processes, tools and reference data to identify gaps and opportunities.</p><div class="tags"><span class="tag">Data management</span><span class="tag">Semantics and ontologies</span><span class="tag">Tools and architecture</span><span class="tag">Uses and value creation</span></div></div>
+</details><details class="m-acc" open>
+  <summary class="m-acc__sum"><h3 class="label">The outcome</h3><span class="m-acc__chev" aria-hidden="true"></span></summary>
+  <div class="m-acc__body"><div class="minis"><div class="mini"><p class="mini__title">An audit report</p><p class="mini__text">Observations and interviews, with recommendations for a PoC.</p></div><div class="mini"><p class="mini__title">Two awareness sessions</p><p class="mini__text">A message adapted to each audience: management and technical team.</p></div></div></div>
+</details>
+    </div>
+  </div>
+</section>
+
+<!-- Proof of concept : démarche en 5 temps -->
+<section class="section section--alt offer offer--stack" id="poc">
+  <div class="wrap">
+    <div class="offer__top">
+      <div>
+        <p class="big-num is-orange">02</p>
+        <h2 class="h2">Proof of concept: prove before you invest</h2>
+      </div>
+      <p class="pill">1 to 3 months depending on complexity</p>
+    </div>
+    <div class="st5">
+      <h3 class="label">Our approach in 5 stages</h3>
+      <p class="st5__hint desk-only">Click each number to discover the stage.</p>
+      <input type="radio" name="st5" id="st5-1" checked aria-label="Scoping"><input type="radio" name="st5" id="st5-2" aria-label="Data, technical and process audit"><input type="radio" name="st5" id="st5-3" aria-label="Semantic modelling"><input type="radio" name="st5" id="st5-4" aria-label="Prototype development"><input type="radio" name="st5" id="st5-5" aria-label="Demonstration and recommendations">
+      <div class="st5-row" aria-hidden="true">
+        <label class="st5-tab" for="st5-1"><span class="st5-tab__top"><span class="st5-dot">1</span><span class="st5-line"></span></span><span class="st5-t">Scoping</span></label><label class="st5-tab" for="st5-2"><span class="st5-tab__top"><span class="st5-dot">2</span><span class="st5-line"></span></span><span class="st5-t">Data, technical and process audit</span></label><label class="st5-tab" for="st5-3"><span class="st5-tab__top"><span class="st5-dot">3</span><span class="st5-line"></span></span><span class="st5-t">Semantic modelling</span></label><label class="st5-tab" for="st5-4"><span class="st5-tab__top"><span class="st5-dot">4</span><span class="st5-line"></span></span><span class="st5-t">Prototype development</span></label><label class="st5-tab" for="st5-5"><span class="st5-tab__top"><span class="st5-dot">5</span></span><span class="st5-t">Demonstration and recommendations</span></label>
+      </div>
+      <div class="st5-panel st5-p1"><p class="st5-h"><span class="st5-n" aria-hidden="true">1</span>Scoping</p><p>Together we define the use case, objectives, success indicators and project milestones.</p></div><div class="st5-panel st5-p2"><p class="st5-h"><span class="st5-n" aria-hidden="true">2</span>Data, technical and process audit</p><p>Working with your business teams, we analyse your data sources, architecture and processes to identify opportunities and bottlenecks.</p></div><div class="st5-panel st5-p3"><p class="st5-h"><span class="st5-n" aria-hidden="true">3</span>Semantic modelling</p><p>We structure your business knowledge in a common model: ontology, reference data, vocabularies.</p></div><div class="st5-panel st5-p4"><p class="st5-h"><span class="st5-n" aria-hidden="true">4</span>Prototype development</p><p>We build the solution (knowledge graph, neuro-symbolic AI) and connect it to your data.</p></div><div class="st5-panel st5-p5"><p class="st5-h"><span class="st5-n" aria-hidden="true">5</span>Demonstration and recommendations</p><p>We assess the results against the success criteria defined during scoping, then provide a roadmap for scaling up.</p></div>
+    </div>
+    <div class="offer__cols">
+      <details class="m-acc" open data-m-open>
+  <summary class="m-acc__sum"><h3 class="label">Your situation</h3><span class="m-acc__chev" aria-hidden="true"></span></summary>
+  <div class="m-acc__body"><ul class="lines"><li>A use case to check before investing further</li><li>Value to demonstrate quickly to your teams</li><li>Risks to limit before development</li></ul></div>
+</details><details class="m-acc" open>
+  <summary class="m-acc__sum"><h3 class="label">The outcome</h3><span class="m-acc__chev" aria-hidden="true"></span></summary>
+  <div class="m-acc__body"><ul class="lines"><li>Precise specifications and roadmap</li><li>A first semantic model and structured data that follow standard formats</li><li>A final demonstration with recommendations for scaling up</li></ul></div>
+</details>
+    </div>
+    <div class="offer__cta"><a class="btn btn--primary" href="#contact" data-offer="poc">Scope a PoC</a></div>
+  </div>
+</section>
+
+<section class="section offer" id="artefacts">
+  <div class="wrap offer__in">
+    <div class="offer__head">
+      <p class="big-num is-yellow">03</p>
+      <h2 class="h2">Semantic artefact development: structure your business knowledge</h2>
+      
+      <div class="offer__cta"><a class="btn btn--primary" href="#contact" data-offer="artefacts">Talk about your artefacts</a></div>
+    </div>
+    <div class="offer__body">
+      <details class="m-acc" open data-m-open>
+  <summary class="m-acc__sum"><h3 class="label">Your situation</h3><span class="m-acc__chev" aria-hidden="true"></span></summary>
+  <div class="m-acc__body"><ul class="lines"><li>Data to connect through a common vocabulary</li><li>Business knowledge to make explicit and reusable for your teams and AI tools</li><li>BI tools in place (Power BI, Tableau, etc.), but data not structured enough to make the most of it with AI</li></ul></div>
+</details><details class="m-acc" open>
+  <summary class="m-acc__sum"><h3 class="label">What we do</h3><span class="m-acc__chev" aria-hidden="true"></span></summary>
+  <div class="m-acc__body"><p class="muted">We design and develop the semantic artefacts your projects need: ontologies, controlled vocabularies, knowledge graphs and mappings to your existing data, following the FAIR principles.</p><div class="chips"><span class="chip chip--static">Sovereignty</span><span class="chip chip--static">Open source</span><span class="chip chip--static">FAIR</span></div></div>
+</details><details class="m-acc" open>
+  <summary class="m-acc__sum"><h3 class="label">The outcome</h3><span class="m-acc__chev" aria-hidden="true"></span></summary>
+  <div class="m-acc__body"><ul class="lines"><li>Documented ontologies and vocabularies, tailored to your business</li><li>Reusable (FAIR) artefacts, ready for deployment and compatible with the tools you already use</li></ul></div>
+</details>
+    </div>
+  </div>
+</section>
+<section class="section offer section--alt" id="deploiement">
+  <div class="wrap offer__in">
+    <div class="offer__head">
+      <p class="big-num is-white">04</p>
+      <h2 class="h2">Deployment: move from prototype to a system in production</h2>
+      
+      <div class="offer__cta"><a class="btn btn--primary" href="#contact" data-offer="deploiement">Scope a deployment</a></div>
+    </div>
+    <div class="offer__body">
+      <details class="m-acc" open data-m-open>
+  <summary class="m-acc__sum"><h3 class="label">Your situation</h3><span class="m-acc__chev" aria-hidden="true"></span></summary>
+  <div class="m-acc__body"><ul class="lines"><li>A validated PoC and semantic artefacts to turn into a tool people actually use</li><li>A solution to integrate into the company's information system</li><li>Scaling up to prepare, across more data and more uses</li></ul></div>
+</details><details class="m-acc" open>
+  <summary class="m-acc__sum"><h3 class="label">What we do</h3><span class="m-acc__chev" aria-hidden="true"></span></summary>
+  <div class="m-acc__body"><p class="muted">We put the solution and its semantic artefacts into production, integrating them into your company's information system.</p><div class="chips"><span class="chip chip--static">Sovereignty</span><span class="chip chip--static">Open source</span></div></div>
+</details><details class="m-acc" open>
+  <summary class="m-acc__sum"><h3 class="label">The outcome</h3><span class="m-acc__chev" aria-hidden="true"></span></summary>
+  <div class="m-acc__body"><ul class="lines"><li>A solution in production, integrated into your information system</li><li>A larger-scale deployment, across more data and more uses</li></ul></div>
+</details>
+    </div>
+  </div>
+</section>
+
+<!-- Power BI use case: hidden for now (hidden attribute), content kept. To show it again: remove hidden here and put section--alt back on "Your questions". -->
+<section class="section section--top" id="power-bi" hidden>
+  <div class="wrap">
+    <div class="section-head">
+  <p class="eyebrow eyebrow--blue">Use case · Power BI and ontology</p>
+  <h2 class="h2">"I already have Power BI. <em class="c-blue">Why</em> an ontology?"</h2>
+  <p class="lead">Power BI structures your data to build your dashboards. An ontology gives it a common meaning, shared across the whole company. The two don't compete: we build the layer that makes your dashboards more consistent and your AI tools more relevant, without touching your reporting tools.</p>
+</div>
+    <figure class="figure">
+      <!-- Desktop : schéma horizontal (SVG). Mobile : même schéma en version verticale (HTML). -->
+      <div class="figure__wide"><svg viewBox="0 0 1120 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="From your data sources to your Power BI: your sources feed an ontology hosted on sovereign infrastructure, which standardises the data according to the FAIR principles. This data then feeds your Power BI and your AI tools. Our scope covers the ontology and standardisation; Power BI and your AI tools remain yours."><defs><marker id="pbdar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22B9F4"></path></marker><marker id="pbdag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#A9B8CE"></path></marker></defs><text x="20" y="40" font-family="'Work Sans',sans-serif" font-weight="600" font-size="12" letter-spacing="1.7" fill="#A9B8CE">YOUR SOURCES</text><rect x="20" y="64" width="200" height="300" rx="6" fill="#101E36" stroke="#223250"></rect><rect x="40" y="86" width="160" height="40" rx="4" fill="#13243F" stroke="#2E4468"></rect><text x="120.0" y="111" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="14" fill="#C9D4E4">ERP · CRM</text><rect x="40" y="138" width="160" height="40" rx="4" fill="#13243F" stroke="#2E4468"></rect><text x="120.0" y="163" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="14" fill="#C9D4E4">Business databases</text><rect x="40" y="190" width="160" height="40" rx="4" fill="#13243F" stroke="#2E4468"></rect><text x="120.0" y="215" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="14" fill="#C9D4E4">Excel files</text><rect x="40" y="242" width="160" height="40" rx="4" fill="#13243F" stroke="#2E4468"></rect><text x="120.0" y="267" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="14" fill="#C9D4E4">Sensors, PLM…</text><text x="120" y="320" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">Scattered, heterogeneous,</text><text x="120" y="338" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">each with its own vocabulary</text><line x1="226" y1="214" x2="282" y2="214" stroke="#22B9F4" stroke-width="2" marker-end="url(#pbdar)"></line><rect x="290" y="52" width="520" height="340" rx="8" fill="rgba(34,185,244,.05)" stroke="#22B9F4" stroke-width="1.5" stroke-dasharray="6 5"></rect><rect x="310" y="40" width="200" height="24" fill="#0D1A2F"></rect><text x="318" y="57" font-family="'Work Sans',sans-serif" font-weight="600" font-size="12" letter-spacing="1.7" fill="#22B9F4">OUR SCOPE</text><rect x="314" y="84" width="228" height="280" rx="6" fill="#101E36" stroke="#2E4468"></rect><text x="334" y="122" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="34" fill="#22B9F4">01</text><text x="334" y="152" font-family="'Barlow Condensed',sans-serif" font-weight="700" fill="#F5F2EB" font-size="24">ONTOLOGY</text><text x="334" y="174" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">on sovereign infrastructure</text><g stroke="#2E4468" stroke-width="1.5"><line x1="428" y1="250" x2="370" y2="215"></line><line x1="428" y1="250" x2="490" y2="212"></line><line x1="428" y1="250" x2="372" y2="300"></line><line x1="428" y1="250" x2="494" y2="296"></line><line x1="370" y1="215" x2="490" y2="212"></line><line x1="372" y1="300" x2="494" y2="296"></line></g><circle cx="428" cy="250" r="11" fill="#F4C622"></circle><circle cx="370" cy="215" r="7" fill="#22B9F4"></circle><circle cx="490" cy="212" r="7" fill="#22B9F4"></circle><circle cx="372" cy="300" r="7" fill="#22B9F4"></circle><circle cx="494" cy="296" r="7" fill="#22B9F4"></circle><text x="428" y="342" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">Your business concepts and their links</text><line x1="548" y1="224" x2="576" y2="224" stroke="#22B9F4" stroke-width="2" marker-end="url(#pbdar)"></line><rect x="582" y="84" width="208" height="280" rx="6" fill="#101E36" stroke="#2E4468"></rect><text x="602" y="122" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="34" fill="#22B9F4">02</text><text x="602" y="152" font-family="'Barlow Condensed',sans-serif" font-weight="700" fill="#F5F2EB" font-size="24">STANDARDISED</text><text x="602" y="176" font-family="'Barlow Condensed',sans-serif" font-weight="700" fill="#F5F2EB" font-size="24">DATA</text><rect x="602" y="200" width="36" height="36" rx="4" fill="#13243F" stroke="#22B9F4"></rect><text x="620" y="225" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" fill="#F5F2EB" font-size="22">F</text><rect x="644" y="200" width="36" height="36" rx="4" fill="#13243F" stroke="#22B9F4"></rect><text x="662" y="225" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" fill="#F5F2EB" font-size="22">A</text><rect x="686" y="200" width="36" height="36" rx="4" fill="#13243F" stroke="#22B9F4"></rect><text x="704" y="225" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" fill="#F5F2EB" font-size="22">I</text><rect x="728" y="200" width="36" height="36" rx="4" fill="#13243F" stroke="#22B9F4"></rect><text x="746" y="225" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" fill="#F5F2EB" font-size="22">R</text><text x="602" y="266" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">Findable, accessible,</text><text x="602" y="284" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">interoperable, reusable</text><text x="602" y="320" font-family="'Work Sans',sans-serif" font-size="14" fill="#C9D4E4">Meaning defined once,</text><text x="602" y="340" font-family="'Work Sans',sans-serif" font-size="14" fill="#C9D4E4">for every use</text><line x1="816" y1="214" x2="872" y2="214" stroke="#A9B8CE" stroke-width="2" marker-end="url(#pbdag)"></line><text x="880" y="40" font-family="'Work Sans',sans-serif" font-weight="600" font-size="12" letter-spacing="1.7" fill="#A9B8CE">YOUR TOOLS</text><rect x="880" y="64" width="220" height="300" rx="6" fill="none" stroke="#3A4E73" stroke-dasharray="3 4"></rect><rect x="894" y="86" width="192" height="92" rx="4" fill="#13243F" stroke="#2E4468"></rect><text x="912" y="120" font-family="'Barlow Condensed',sans-serif" font-weight="700" fill="#F5F2EB" font-size="24">YOUR POWER BI</text><text x="912" y="144" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">Dashboards</text><text x="912" y="162" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">consistent across departments</text><rect x="894" y="190" width="192" height="92" rx="4" fill="#13243F" stroke="#2E4468"></rect><text x="912" y="224" font-family="'Barlow Condensed',sans-serif" font-weight="700" fill="#F5F2EB" font-size="24">YOUR AI TOOLS</text><text x="912" y="248" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">Answers in context,</text><text x="912" y="266" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">traceable</text><text x="990" y="320" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">They remain yours:</text><text x="990" y="338" text-anchor="middle" font-family="'Work Sans',sans-serif" font-size="13" fill="#A9B8CE">we don't deploy them</text><line x1="20" y1="420" x2="1100" y2="420" stroke="#223250"></line><circle cx="30" cy="448" r="6" fill="#F4C622"></circle><text x="46" y="453" font-family="'Work Sans',sans-serif" font-size="14" fill="#C9D4E4">Result: teams that talk about the same indicators, and AI tools that understand what your data means.</text></svg></div>
+      <div class="pb-flow">
+  <p class="pb-title">Your sources</p>
+  <div class="pb-box"><ul class="pb-chips"><li>ERP · CRM</li><li>Business databases</li><li>Excel files</li><li>Sensors, PLM…</li></ul><p class="pb-note">Scattered, heterogeneous, each with its own vocabulary</p></div>
+  <span class="pb-arrow pb-arrow--blue" aria-hidden="true"></span>
+  <div class="pb-scope">
+    <p class="pb-scope__t">Our scope</p>
+    <div class="pb-card"><p class="pb-num">01</p><p class="pb-h">Ontology</p><p class="pb-note">on sovereign infrastructure</p><svg class="pb-graph" viewBox="0 0 180 110" aria-hidden="true"><g stroke="#2E4468" stroke-width="1.5"><line x1="90" y1="58" x2="40" y2="28"/><line x1="90" y1="58" x2="140" y2="26"/><line x1="90" y1="58" x2="42" y2="92"/><line x1="90" y1="58" x2="142" y2="90"/><line x1="40" y1="28" x2="140" y2="26"/><line x1="42" y1="92" x2="142" y2="90"/></g><circle cx="90" cy="58" r="10" fill="#F4C622"/><circle cx="40" cy="28" r="6" fill="#22B9F4"/><circle cx="140" cy="26" r="6" fill="#22B9F4"/><circle cx="42" cy="92" r="6" fill="#22B9F4"/><circle cx="142" cy="90" r="6" fill="#22B9F4"/></svg><p class="pb-note pb-center">Your business concepts and their links</p></div>
+    <span class="pb-arrow pb-arrow--blue" aria-hidden="true"></span>
+    <div class="pb-card"><p class="pb-num">02</p><p class="pb-h">Standardised data</p><p class="pb-fair" aria-hidden="true"><span>F</span><span>A</span><span>I</span><span>R</span></p><p class="pb-note">Findable, accessible, interoperable, reusable</p><p class="pb-text">Meaning defined once, for every use</p></div>
+  </div>
+  <span class="pb-arrow pb-arrow--grey" aria-hidden="true"></span>
+  <p class="pb-title">Your tools</p>
+  <div class="pb-box pb-box--dashed"><div class="pb-tool"><p class="pb-h">Your Power BI</p><p class="pb-note">Dashboards consistent across departments</p></div><div class="pb-tool"><p class="pb-h">Your AI tools</p><p class="pb-note">Answers in context, traceable</p></div><p class="pb-note pb-center">Your tools remain yours: we don't deploy them</p></div>
+  <p class="pb-result">Result: teams that talk about the same indicators, and AI tools that understand what your data means.</p>
+</div>
+    </figure>
+  </div>
+</section>
+
+<!-- Vos questions -->
+<section class="section section--top">
+  <div class="wrap">
+    <div class="section-head">
+  <p class="eyebrow eyebrow--yellow">Your questions</p>
+  <h2 class="h2">Before you get started</h2>
+  
+</div>
+    <div class="faq--wide"><div class="faq"><details class="faq__item" open>
+  <summary class="faq__q">Which step should I start with?<span class="faq__plus" aria-hidden="true">+</span></summary>
+  <div class="faq__a"><p>You can start at any step. The check-up is the most common starting point: it takes 10 to 15 days and shows you where you stand before deciding what comes next.</p></div>
+</details><details class="faq__item">
+  <summary class="faq__q">What budget should I plan for?<span class="faq__plus" aria-hidden="true">+</span></summary>
+  <div class="faq__a"><p>The budget depends on the scope you choose. The whole point is not to commit to a company-wide programme before its value is clear: we define a priority scope, identify the data needed and validate the expected results before deciding on the next steps.</p></div>
+</details><details class="faq__item">
+  <summary class="faq__q">How long does a proof of concept take?<span class="faq__plus" aria-hidden="true">+</span></summary>
+  <div class="faq__a"><p>From several weeks to several months, depending on the project's complexity. Milestones are set during scoping and progress is followed regularly, up to a final demonstration with recommendations for scaling up.</p></div>
+</details><details class="faq__item">
+  <summary class="faq__q">Who needs to be involved in the company?<span class="faq__plus" aria-hidden="true">+</span></summary>
+  <div class="faq__a"><p>Business, technical and decision-making profiles, from the check-up onwards: interviews cover these three levels, and an awareness meeting brings together your management and your teams.</p></div>
+</details><details class="faq__item">
+  <summary class="faq__q">Do I need an ontology already to get started?<span class="faq__plus" aria-hidden="true">+</span></summary>
+  <div class="faq__a"><p>No. The check-up first assesses your data, your reference data and your governance, and identifies gaps and opportunities before any development.</p></div>
+</details></div></div>
+  </div>
+</section>
+
+<section class="contact contact--light" id="contact">
+  <div class="wrap contact__in">
+    <div class="contact__text">
+      <h2 class="h2 h2--cta">Which step would you like to start with?</h2>
+      <p class="contact__lead">A first conversation is enough to identify the right entry point: check-up, PoC or scoping a deployment.</p>
+    </div>
+    <form action="https://script.google.com/macros/s/AKfycbzZhor9d9B63XPqz76aMjIA6tfovGJcFTlFtifvAwdz4_wv3tqso66kJDS-Zgn1b32dsw/exec" method="post" class="form" id="form-reveler" data-form-type="contact" novalidate data-form>
+    <input type="hidden" name="form_type" value="contact"><input type="hidden" name="lang" value="en"><input type="hidden" name="page" value="reveler">
+    <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="form__row"><div class="field">
+      <label for="reveler-lastname">Surname</label>
+      <input class="input" id="reveler-lastname" name="lastname" type="text" autocomplete="family-name">
+    </div><div class="field">
+      <label for="reveler-firstname">First name</label>
+      <input class="input" id="reveler-firstname" name="firstname" type="text" autocomplete="given-name">
+    </div></div>
+    <div class="field">
+      <label for="reveler-email">Work email <span class="req" aria-hidden="true">*</span></label>
+      <input class="input" id="reveler-email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="reveler-company">Company</label>
+      <input class="input" id="reveler-company" name="company" type="text" autocomplete="organization">
+    </div>
+    <div class="field">
+      <label for="reveler-role">Job title</label>
+      <input class="input" id="reveler-role" name="role" type="text" autocomplete="organization-title">
+    </div>
+    <div class="field">
+      <label for="reveler-offer">Service</label>
+      <select class="sel" id="reveler-offer" name="offer"><option value="">Choose a service</option><optgroup label="Reveal"><option value="checkup">Semantic check-up</option><option value="poc">Proof of concept</option><option value="artefacts">Semantic artefact development</option><option value="deploiement">Deployment</option></optgroup><optgroup label="Innovate"><option value="collab-eu">Collaboration on a European project</option><option value="implementation">Bringing innovation into your company</option></optgroup><optgroup label="Share"><option value="codir">Executive briefing</option><option value="formations">Technical training</option><option value="expertise">Expert advice</option><option value="accompagnement">Long-term support</option></optgroup></select>
+    </div>
+    <div class="field">
+      <label for="reveler-message">How can we help?</label>
+      <textarea class="input input--area" id="reveler-message" name="message" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn--primary btn--submit" data-sending="Sending…">Discuss your project</button>
+    <p class="form__legal">Your data is only used to answer your request. <a href="../legal-notice/index.html#s12">Privacy policy</a>.</p>
+    <p class="form__ok" role="status" hidden>Thank you, your message has been sent. We'll get back to you shortly.</p>
+    <p class="form__err" role="alert" hidden>Your message could not be sent. Please try again or email us at <a href="mailto:contact@fukuro-semantics.com">contact@fukuro-semantics.com</a>.</p>
+  </form>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer__in">
+    <div class="footer__brand">
+      <a class="lockup" href="../index.html" aria-label="e-Science Data Factory is now Fukurō Semantics, back to home page">
+  <img class="lockup__old" src="../../img/esdf-logo.png" alt="" width="260" height="86">
+  <span class="lockup__mid" aria-hidden="true"><span class="lockup__word">Is now</span><svg class="lockup__line" viewBox="0 0 124 22"><circle cx="9" cy="11" r="6" fill="none" stroke="#22B9F4" stroke-width="2.5"/><line x1="17" y1="11" x2="104" y2="11" stroke="#22B9F4" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="113" cy="11" r="10" fill="#F45D22"/></svg></span>
+  <span class="logo logo--footer"><svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><line x1="22" y1="30" x2="70" y2="76" stroke="#22B9F4" stroke-width="7" stroke-linecap="round"/><line x1="78" y1="20" x2="70" y2="76" stroke="#22B9F4" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/><circle cx="22" cy="30" r="15" fill="#0A1424" stroke="#22B9F4" stroke-width="8"/><circle cx="70" cy="76" r="18" fill="#0A1424" stroke="#22B9F4" stroke-width="9"/><circle cx="78" cy="20" r="14" fill="#F45D22"/></svg><span class="logo__type"><span class="logo__word">FUKUR<span class="logo__o">Ō</span></span><svg class="logo__sub" viewBox="0 0 109.1 11.1" aria-hidden="true"><text x="0" y="10.1" textLength="109.1" lengthAdjust="spacing" font-family="Barlow Condensed" font-weight="400" font-size="14.5" fill="#A9B8CE">SEMANTICS</text></svg></span></span>
+</a>
+      <p class="footer__tag">Where data gains meaning, <span class="c-yellow">AI gains power.</span></p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <p class="footer__title">The site</p>
+      <ul><li><a href="index.html">Reveal</a></li><li><a href="../innovate/index.html">Innovate</a></li><li><a href="../share/index.html">Share</a></li><li><a href="../understand/index.html">Understand</a></li><li><a href="../about/index.html">About</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+    </nav>
+    <div class="footer__social">
+      <p class="footer__title">Find us on</p>
+      <ul><li><a href="https://www.linkedin.com/company/e-science-data-factory/" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><line x1="8" y1="8" x2="8" y2="8.01"/><path d="M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg><span class="footer__sname">LinkedIn</span></a></li></ul>
+    </div>
+  </div>
+  <div class="wrap"><div class="footer__legal">
+    <span class="footer__copy">©2026 – Fukurō Semantics – Formerly e-Science Data Factory</span>
+    <ul><li><a href="../legal-notice/index.html">Legal notice</a></li><li><a href="../legal-notice/index.html#s12">Privacy policy</a></li></ul>
+  </div></div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Fukurō — tokens.css
+   Variables de la charte (couleurs, typo, espacements).
+   Source : docs/REGLES-RESPONSIVE.md (§ 2, 3, 4). Modifier ici, pas dans les pages.
+   Tailles fluides : borne basse = maquette mobile 390 px, borne haute = desktop 1440 px.
+   ========================================================================== */
+:root {
+  /* --- Couleurs (§ 4) --- */
+  --c-night: #0A1424;
+  --c-night-2: #0D1A2F;
+  --c-card: #101E36;
+  --c-card-2: #13243F;
+  --c-text: #F5F2EB;
+  --c-text-2: #C9D4E4;
+  --c-text-3: #A9B8CE;
+  --c-line: #223250;
+  --c-line-2: #2E4468;
+  --c-line-3: #3A4E73;
+  --c-blue: #22B9F4;
+  --c-orange: #F45D22;
+  --c-yellow: #F4C622;
+  --c-light: #F5F2EB;
+  --c-light-2: #F2F0EA;
+  --c-light-line: #B9B4A8;
+  --c-light-ink: #0F2A4D;
+  --c-light-text: #2B3A55;   /* uniquement sur fond clair */
+  --c-rust: #B8400F;         /* accent sur fond clair */
+  --c-white: #FFFFFF;
+
+  /* --- Polices --- */
+  --f-title: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-body: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-accent: 'Instrument Serif', Georgia, serif;
+
+  /* --- Échelle typographique (§ 2.1 et § 2.3) --- */
+  --fs-h1: clamp(36px, 15.2px + 5.333vw, 92px);
+  --fs-h1-long: clamp(30px, 14.4px + 4vw, 72px);
+  --fs-h1-xlong: clamp(26px, 13.37px + 3.238vw, 60px);
+  --fs-h2: clamp(28px, 14.63px + 3.429vw, 64px);
+  --fs-h2-long: clamp(24px, 13.6px + 2.667vw, 52px);
+  --fs-h2-xlong: clamp(22px, 13.83px + 2.095vw, 44px);
+  --fs-cta: clamp(36px, 16.69px + 4.952vw, 88px);           /* titre du bloc contact */
+  --fs-h3: clamp(21px, 16.17px + 1.238vw, 34px);            /* titre de carte (Barlow) */
+  --fs-h3-lg: clamp(28px, 20.6px + 1.905vw, 48px);          /* titre de carte large (approches, notions) */
+  --fs-h3-text: clamp(19px, 17.89px + .286vw, 22px);        /* titre « texte » (Work Sans) */
+  --fs-num: clamp(72px, 46.74px + 6.476vw, 140px);          /* grands numéros 01, 02… */
+  --fs-num-md: clamp(44px, 32.86px + 2.857vw, 74px);        /* numéros de cartes */
+  --fs-eyebrow: 14px;
+  --fs-label: 13px;
+  --fs-lead: clamp(17px, 15.89px + .286vw, 20px);
+  --fs-body: clamp(16px, 15.63px + .095vw, 17px);
+  --fs-small: 15px;
+  --fs-xs: 13px;
+  --fs-quote: clamp(22px, 17.54px + 1.143vw, 34px);
+  --fs-quote-lg: clamp(26px, 14.86px + 2.857vw, 56px);
+
+  --lh-h1: .95;
+  --lh-h2: .98;
+  --lh-h3: 1.08;
+  --lh-body: 1.55;
+
+  /* --- Espacements (§ 3) — valeurs mobiles, surchargées ≥ 900 px --- */
+  --gutter: 20px;
+  --section-y: 48px;
+  --space-lg: 28px;
+  --space-md: 24px;
+  --card-pad: 24px;
+  --maxw: 1600px;              /* conteneur max. marges comprises → contenu de 1440 px sur grand écran */
+  --header-h: 73px;
+
+  /* --- Divers --- */
+  --radius: 4px;
+  --radius-card: 6px;
+  --focus: 3px solid var(--c-yellow);
+  --tap: 44px;
+}
+
+@media (min-width: 600px) {
+  :root { --section-y: 64px; --gutter: 28px; }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --gutter: clamp(40px, 4.5vw, 80px);   /* marges latérales qui grandissent avec l'écran */
+    --section-y: 104px;
+    --space-lg: 48px;
+    --space-md: 32px;
+    --card-pad: 28px;
+    --header-h: 85px;
+  }
+}

@@ -1,5 +1,7 @@
-name: Deploy static content to Pages
+name: Deploy
 
+# staging -> GitHub Pages preview + Coolify
+# main    -> GitHub Pages root, then a manual validation, then OVH over SFTP
 on:
   push:
     branches: ["main", "staging"]
@@ -8,20 +10,19 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
 jobs:
-  deploy:
+  pages:
     runs-on: ubuntu-latest
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
     environment:
       name: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Deploy production
+      - name: Deploy to Pages root (main)
         if: github.ref_name == 'main'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
@@ -30,10 +31,107 @@ jobs:
           clean-exclude: |
             staging
 
-      - name: Deploy staging
+      - name: Deploy to Pages /staging (staging)
         if: github.ref_name == 'staging'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: .
           branch: gh-pages
           target-folder: staging
+
+  # Coolify builds and deploys on its side; this only starts it.
+  # Retries: apps share the deploy peer, two deploys at once can bump each other briefly.
+  coolify:
+    if: github.ref_name == 'staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    concurrency:
+      group: coolify-deploy
+      cancel-in-progress: false
+    env:
+      APP_UUID: "lj9rqg1zjhar9xkyjtf5cixd"
+    steps:
+      - name: Connect to the VPN
+        env:
+          WG_CONF: ${{ secrets.WG_DEPLOY_CONF }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq wireguard-tools >/dev/null
+          printf '%s\n' "$WG_CONF" | sudo tee /etc/wireguard/wg0.conf >/dev/null
+          sudo wg-quick up wg0
+
+      - name: Deploy
+        env:
+          TOKEN: ${{ secrets.COOLIFY_DEPLOY_TOKEN }}
+        run: |
+          curl -fsS -X POST --retry 5 --retry-all-errors --retry-delay 5 --max-time 30 \
+            -H "Authorization: Bearer $TOKEN" \
+            "http://10.66.0.1:8000/api/v1/deploy?uuid=$APP_UUID"
+
+  # Stays "Waiting" until a required reviewer of the `ftp-production`
+  # environment presses "Review deployments". Then uploads to OVH.
+  publish-sftp:
+    needs: pages
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    concurrency:
+      group: "sftp"
+      cancel-in-progress: false
+    environment:
+      name: ftp-production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Pin the host key
+        env:
+          KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          if [ -n "${KNOWN_HOSTS:-}" ]; then
+            mkdir -p ~/.ssh && chmod 700 ~/.ssh
+            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+            chmod 600 ~/.ssh/known_hosts
+          fi
+
+      - name: Upload site via SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT || '22' }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_TARGET_DIR: ${{ secrets.SFTP_TARGET_DIR }}
+        run: |
+          set -euo pipefail
+
+          if [ -s "$HOME/.ssh/known_hosts" ]; then
+            VERIFY="set sftp:auto-confirm no"
+          else
+            echo "::warning::SFTP_KNOWN_HOSTS is not set - the host key is accepted unverified."
+            VERIFY="set sftp:auto-confirm yes"
+          fi
+
+          # Built with printf so the shell never re-parses the password,
+          # and read from a file so it never appears in the process list.
+          printf '%s\n' \
+            "$VERIFY" \
+            "set net:max-retries 3" \
+            "set net:timeout 20" \
+            "set xfer:clobber on" \
+            "open -u \"$SFTP_USERNAME\",\"$SFTP_PASSWORD\" sftp://$SFTP_HOST:$SFTP_PORT" \
+            "mirror --reverse --verbose --no-perms --parallel=2 \
+               --exclude-glob .git* \
+               --exclude-glob .DS_Store \
+               --exclude-glob README.md \
+               --exclude .github/ \
+               ./ \"$SFTP_TARGET_DIR\"" \
+            "bye" > /tmp/lftp.job
+
+          lftp -f /tmp/lftp.job
