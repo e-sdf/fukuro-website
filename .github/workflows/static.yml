@@ -188,6 +188,7 @@ jobs:
         env:
           CHAT_WEBHOOK: ${{ secrets.GCHAT_WEBHOOK }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PREVIEW_URL: https://e-sdf.github.io/fukuro-website/staging/
           # head_commit is absent on workflow_dispatch; fall back to the SHA.
           SUBJECT: ${{ github.event.head_commit.message || github.sha }}
         run: |
@@ -199,10 +200,11 @@ jobs:
             exit 0
           fi
           TITLE=$(printf '%s' "${SUBJECT:-}" | head -n 1)
-          TEXT=$(printf '%s\n%s\n%s' \
-            "🚀 *Fukurō* — déploiement en attente de validation" \
-            "*${TITLE}*" \
-            "Valider ici : ${RUN_URL}")
+          TEXT=$(printf '%s\n\n%s\n\n%s\n%s' \
+            "👋 Une nouvelle version du site est prête à être relue !" \
+            "✏️ *${TITLE}*" \
+            "👀 À comparer ici : ${PREVIEW_URL}" \
+            "✅ Puis valider la mise en ligne : ${RUN_URL}")
           # Host and path are not credentials (the key/token live in the query
           # string, which is never printed). They tell us what we are talking to.
           echo "webhook host: $(printf '%s' "$CHAT_WEBHOOK" | sed -E 's#^(https?://)?([^/?]+).*#\2#')"
@@ -222,3 +224,31 @@ jobs:
             head -c 120 /tmp/chat-response.bin | strings | head -3
           fi
           case "$HTTP" in 2*) ;; *) echo "::error::Google Chat rejected the message."; exit 1 ;; esac
+
+  # Only when the upload really succeeded: announce the live site.
+  notify-deployed:
+    needs: publish-sftp
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Google Chat - site is live
+        env:
+          CHAT_WEBHOOK: ${{ secrets.GCHAT_WEBHOOK }}
+          SITE_URL: https://www.fukuro-semantics.com
+          SUBJECT: ${{ github.event.head_commit.message || github.sha }}
+        run: |
+          set -euo pipefail
+          CHAT_WEBHOOK=$(printf '%s' "${CHAT_WEBHOOK:-}" | tr -d '[:space:]')
+          if [ -z "$CHAT_WEBHOOK" ]; then
+            echo "GCHAT_WEBHOOK is not set - skipping the notification."
+            exit 0
+          fi
+          TITLE=$(printf '%s' "${SUBJECT:-}" | head -n 1)
+          TEXT=$(printf '%s\n\n%s\n%s' \
+            "🎉 Le nouveau site est en ligne !" \
+            "✏️ *${TITLE}*" \
+            "🌐 ${SITE_URL}")
+          jq -n --arg t "$TEXT" '{text: $t}' \
+            | curl -fsS -X POST -H 'Content-Type: application/json' -d @- "$CHAT_WEBHOOK"
