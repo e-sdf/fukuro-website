@@ -69,23 +69,60 @@ jobs:
             -H "Authorization: Bearer $TOKEN" \
             "http://10.66.0.1:8000/api/v1/deploy?uuid=$APP_UUID"
 
+  # staging -> main, automatically. Uses GITHUB_TOKEN, which deliberately
+  # does NOT re-trigger workflows; the gated deploy below runs in this same run.
+  promote:
+    if: github.ref_name == 'staging'
+    needs: pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: "promote"
+      cancel-in-progress: false
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge staging into main
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git merge --no-edit "origin/${GITHUB_REF_NAME}"; then
+            git merge --abort || true
+            echo "::error::staging does not merge cleanly into main. Resolve it locally."
+            exit 1
+          fi
+          git push origin main
+
   # Stays "Waiting" until a required reviewer of the `ftp-production`
   # environment presses "Review deployments". Then uploads to OVH.
   publish-sftp:
-    needs: pages
-    if: github.ref_name == 'main'
+    needs: [pages, promote]
+    # staging: after promote succeeded. main: promote is skipped, deploy anyway.
+    if: >-
+      always()
+      && needs.pages.result == 'success'
+      && (needs.promote.result == 'success' || needs.promote.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
     concurrency:
       group: "sftp"
-      cancel-in-progress: false
+      cancel-in-progress: true
     environment:
       name: ftp-production
     steps:
-      - name: Checkout
+      - name: Checkout main
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
