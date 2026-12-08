@@ -202,5 +202,12 @@ jobs:
             "🚀 *Fukurō* — déploiement en attente de validation" \
             "*${TITLE}*" \
             "Valider ici : ${RUN_URL}")
-          jq -n --arg t "$TEXT" '{text: $t}' \
-            | curl -fsS -X POST -H 'Content-Type: application/json' -d @- "$CHAT_WEBHOOK"
+          HTTP=$(jq -n --arg t "$TEXT" '{text: $t}' \
+            | curl -sS -o /tmp/chat-response.json -w '%{http_code}' \
+                -X POST -H 'Content-Type: application/json' -d @- "$CHAT_WEBHOOK")
+
+          echo "Google Chat replied HTTP $HTTP"
+          # Shows which space actually received it: "spaces/<id>/messages/<id>".
+          jq -r '.name // .error.message // "no name in response"' /tmp/chat-response.json \
+            || cat /tmp/chat-response.json
+          case "$HTTP" in 2*) ;; *) echo "::error::Google Chat rejected the message."; exit 1 ;; esac
